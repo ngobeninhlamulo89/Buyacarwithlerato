@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy a Car with Lerato</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+body{margin:0;background:#0A0A0C;font-family:'Inter',system-ui,sans-serif;color:#FFFFFF}
+a{color:#FF4A50}a:hover{color:#FFFFFF}
+a.btn{transition:transform .15s ease}
+a.btn:hover{transform:translateY(-2px)}
+a.navlink:hover{color:#FFFFFF;border-bottom-color:#FFFFFF !important}
+.hero-bg{background-color:#0A0A0C;background-image:url(images/df357a8f22f70ab571dbd71d482e9c92.jpg);background-size:cover;background-position:right 12%;background-repeat:no-repeat}
+.hero-shade{background:linear-gradient(90deg,rgba(10,10,12,.97) 0%,rgba(10,10,12,.9) 42%,rgba(10,10,12,.3) 100%)}
+.cars-bg{background-color:#0A0A0C;background-image:url(images/df357a8f22f70ab571dbd71d482e9c92.jpg);background-size:cover;background-position:center bottom;background-repeat:no-repeat}
+.cars-shade{background:linear-gradient(180deg,rgba(10,10,12,.96) 0%,rgba(10,10,12,.72) 45%,rgba(10,10,12,.55) 100%)}
+@media (max-width:820px){.hero-shade{background:rgba(10,10,12,.86)}}
+@media (prefers-reduced-motion: reduce){a.btn{transition:none}a.btn:hover{transform:none}}
+</style>
+
+<style>img{background:#16161A}</style>
+</head>
+<body>
+<div id="app"></div>
+
+<template id="tpl">
+<div style="width: 100%; background: #0A0A0C; color: #FFFFFF; font-family: 'Inter', system-ui, sans-serif; line-height: 1.55">
+
+  <!-- SITE HEADER -->
+  <div style="background: #0A0A0C; border-bottom: 3px solid #D91E26">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 14px 0">
+        <a href="#home" onClick="{{ goHome }}" style="color: #FFFFFF; text-decoration: none; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: 20px; letter-spacing: -0.01em; padding: 8px 0">Buy a Car with <span style="color: #FF4A50">Lerato</span></a>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px 20px">
+          <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="10">
+            <a class="navlink" href="{{ n.href }}" onClick="{{ n.go }}" style="{{ n.style }}">{{ n.label }}</a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <!-- HERO -->
+  <div class="hero-bg">
+    <div class="hero-shade">
+      <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 24px">
+
+        <div style="padding: 48px 0 96px; max-width: 620px">
+          <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(20px, 3vw, 28px); color: #D5D7DE">Buy a car with</div>
+          <h1 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(64px, 14vw, 136px); line-height: 0.95; letter-spacing: -0.03em">LERATO</h1>
+
+          <div style="display: inline-block; margin-top: 20px; background: #D91E26; clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%); padding: 10px 44px 10px 28px">
+            <span style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(18px, 3vw, 26px); letter-spacing: 0.02em; text-transform: uppercase">Sales Executive</span>
+          </div>
+
+          <div style="margin-top: 32px; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-size: clamp(18px, 2.6vw, 24px); line-height: 1.25; text-transform: uppercase">
+            <div>Driven by trust.</div>
+            <div>Focused on you.</div>
+            <div style="color: #FF4A50">Let's drive your future.</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 36px">
+            <a href="{{ waGeneral }}" style="display: flex; align-items: center; gap: 14px; color: #FFFFFF; text-decoration: none; font-size: 22px; font-weight: 600; min-height: 44px">
+              <span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.3 5.200 4.500 2.600 1 3.100.8 3.600.7.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.1-.1-.3-.2-.7-.4l-2.100-1c-.3-.1-.5-.2-.7.2l-1 1.200c-.2.200-.4.200-.7.100-.4-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.300-.2-.4 0-.5.200-.7l.5-.6.300-.5c.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5z"/></svg></span>
+              <span>WhatsApp Lerato: 0846272685</span>
+            </a>
+            <a href="mailto:leraton@starmotor.co.za?subject=Car%20enquiry%20from%20your%20website" style="display: flex; align-items: center; gap: 14px; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 600; min-height: 44px">
+              <span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D91E26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span style="min-width: 0; overflow-wrap: anywhere">Email Lerato: leraton@starmotor.co.za</span>
+            </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Star+Motor+Group+Vanderbijlpark" style="display: flex; align-items: center; gap: 14px; font-size: 18px; font-weight: 500; min-height: 44px; color: #FFFFFF; text-decoration: none">
+              <span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #D91E26; display: flex; align-items: center; justify-content: center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <span style="border-bottom: 2px solid #D91E26">Star Motor Group Vanderbijlpark</span>
+            </a>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+            <a class="btn" href="{{ waGeneral }}" style="display: inline-block; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 28px; border-radius: 6px">Chat on WhatsApp</a>
+            <a class="btn" href="#how" onClick="{{ goHow }}" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 6px; border: 2px solid #FFFFFF">See how it works</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- TRUST STRIP -->
+  <div style="background: #D91E26">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+        <span>Quality vehicles</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+        <span>Trusted service</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+        <span>Great deals</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+        <span>Customer focused</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHERE TO NEXT -->
+  <div style="background: #0A0A0C">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 80px 24px">
+      <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 700px; text-wrap: balance">What are you looking for?</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; margin-top: 40px">
+        <sc-for list="{{ homeTiles }}" as="t" hint-placeholder-count="6">
+          <a class="btn" href="{{ t.href }}" onClick="{{ t.go }}" style="min-width: 0; box-sizing: border-box; display: block; background: #16161A; border: 1px solid #2A2A31; border-top: 3px solid #D91E26; border-radius: 10px; padding: 26px; color: #FFFFFF; text-decoration: none">
+            <span style="display: block; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 22px">{{ t.label }}</span>
+            <span style="display: block; margin-top: 10px; color: #B7B9C2">{{ t.text }}</span>
+            <span style="display: block; margin-top: 16px; color: #FF4A50; font-weight: 600">Open &rarr;</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  </sc-if>
+
+  <sc-if value="{{ isServices }}" hint-placeholder-val="{{ false }}">
+  <!-- SERVICES -->
+  <div style="background: #0A0A0C">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 700px; text-wrap: balance">Help at every point where buyers get stuck</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px">
+        <div style="flex: 1 1 250px; min-width: 0; background: #16161A; border: 1px solid #2A2A31; border-radius: 10px; padding: 28px">
+          <h3 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 20px">Find the right car</h3>
+          <p style="margin: 12px 0 0; color: #B7B9C2">We start with your budget, your daily driving and what you actually need, then build a shortlist that fits.</p>
+        </div>
+        <div style="flex: 1 1 250px; min-width: 0; background: #16161A; border: 1px solid #2A2A31; border-radius: 10px; padding: 28px">
+          <h3 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 20px">Check it properly</h3>
+          <p style="margin: 12px 0 0; color: #B7B9C2">Papers, history and condition get checked before any money moves. If something is off, you hear about it early.</p>
+        </div>
+        <div style="flex: 1 1 250px; min-width: 0; background: #16161A; border: 1px solid #2A2A31; border-radius: 10px; padding: 28px">
+          <h3 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 20px">Negotiate the price</h3>
+          <p style="margin: 12px 0 0; color: #B7B9C2">Know what similar cars are selling for and what to say when the seller holds firm.</p>
+        </div>
+        <div style="flex: 1 1 250px; min-width: 0; background: #16161A; border: 1px solid #2A2A31; border-radius: 10px; padding: 28px">
+          <h3 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 20px">Sort the paperwork</h3>
+          <p style="margin: 12px 0 0; color: #B7B9C2">Finance questions, change of ownership and licensing explained step by step, so nothing gets missed.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isHow }}" hint-placeholder-val="{{ false }}">
+  <!-- HOW IT WORKS -->
+  <div style="background: #16161A">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 700px; text-wrap: balance">From first chat to keys in your hand</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 48px">
+        <div style="flex: 1 1 240px; min-width: 0; border-top: 4px solid #D91E26; padding-top: 20px">
+          <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Step 1</div>
+          <h3 style="margin: 8px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 22px">The brief</h3>
+          <p style="margin: 10px 0 0; color: #B7B9C2">A short chat about budget, needs and deal-breakers.</p>
+        </div>
+        <div style="flex: 1 1 240px; min-width: 0; border-top: 4px solid #D91E26; padding-top: 20px">
+          <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Step 2</div>
+          <h3 style="margin: 8px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 22px">The shortlist</h3>
+          <p style="margin: 10px 0 0; color: #B7B9C2">A few cars worth seeing, with the reasons for each.</p>
+        </div>
+        <div style="flex: 1 1 240px; min-width: 0; border-top: 4px solid #D91E26; padding-top: 20px">
+          <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Step 3</div>
+          <h3 style="margin: 8px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 22px">The inspection</h3>
+          <p style="margin: 10px 0 0; color: #B7B9C2">Viewing, test drive and paperwork check, using the list below.</p>
+        </div>
+        <div style="flex: 1 1 240px; min-width: 0; border-top: 4px solid #D91E26; padding-top: 20px">
+          <div style="font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Step 4</div>
+          <h3 style="margin: 8px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 600; font-size: 22px">The deal</h3>
+          <p style="margin: 10px 0 0; color: #B7B9C2">Price agreed, paperwork signed, car yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKLIST (light section) -->
+  <div style="background: #F4F4F6; color: #0A0A0C">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <div style="flex: 1 1 340px; min-width: 0">
+          <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">What gets checked before you pay</h2>
+          <p style="margin: 20px 0 0; max-width: 440px; color: #3C3C45; font-size: 18px">Use this list on any used car, with or without Lerato. If a seller won't let you check something, that is information too.</p>
+        </div>
+        <div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; border-radius: 10px; padding: 12px 28px; border: 1px solid #E2E2E8">
+          <div style="padding: 16px 0; border-bottom: 1px solid #E2E2E8"><strong style="font-weight: 600">Service history.</strong> <span style="color: #3C3C45">Stamped service book and invoices that match the odometer.</span></div>
+          <div style="padding: 16px 0; border-bottom: 1px solid #E2E2E8"><strong style="font-weight: 600">Papers match the car.</strong> <span style="color: #3C3C45">Registration papers, licence disc, VIN and engine number agree.</span></div>
+          <div style="padding: 16px 0; border-bottom: 1px solid #E2E2E8"><strong style="font-weight: 600">Seller is the owner.</strong> <span style="color: #3C3C45">Their ID matches the name on the papers.</span></div>
+          <div style="padding: 16px 0; border-bottom: 1px solid #E2E2E8"><strong style="font-weight: 600">Finance owing.</strong> <span style="color: #3C3C45">Ask for a settlement letter if the car is still financed.</span></div>
+          <div style="padding: 16px 0; border-bottom: 1px solid #E2E2E8"><strong style="font-weight: 600">Cold start.</strong> <span style="color: #3C3C45">Ask to see the engine start cold, before it has been warmed up.</span></div>
+          <div style="padding: 16px 0; border-bottom: 1px solid #E2E2E8"><strong style="font-weight: 600">Test drive.</strong> <span style="color: #3C3C45">Bumpy road, highway speed, brakes and gear changes.</span></div>
+          <div style="padding: 16px 0"><strong style="font-weight: 600">Body and tyres.</strong> <span style="color: #3C3C45">Uneven panel gaps, mismatched paint and tyre wear on one side only.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isBrands }}" hint-placeholder-val="{{ false }}">
+  <!-- BRANDS -->
+  <div class="cars-bg">
+    <div class="cars-shade">
+      <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px 160px">
+        <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 700px; text-wrap: balance">Brands Lerato sells</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px">
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Jetour</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Chery</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Omoda</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Jaecoo</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">BYD</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Tata</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Peugeot</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Citroën</div>
+          <div style="flex: 1 1 150px; min-width: 0; background: rgba(10,10,12,0.78); border: 1px solid #3A3A43; border-radius: 8px; padding: 22px 16px; text-align: center; font-weight: 600; font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase">Nissan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isCars }}" hint-placeholder-val="{{ false }}">
+  <!-- CARS -->
+  <div style="background: #0A0A0C">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; max-width: 700px; text-wrap: balance">Cars for sale</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px">
+        <button type="button" onClick="{{ showNew }}" style="{{ newTabStyle }}">New cars</button>
+        <button type="button" onClick="{{ showUsed }}" style="{{ usedTabStyle }}">CARMAX pre-owned</button>
+        <button type="button" onClick="{{ showNissan }}" style="{{ nissanTabStyle }}">Star Nissan pre-owned</button>
+      </div>
+      <p style="margin: 20px 0 0; max-width: 640px; color: #B7B9C2; font-size: 17px">{{ deptNote }}</p>
+      <sc-if value="{{ isNissanTab }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+          <a class="btn" href="{{ nissanStock }}" style="display: inline-block; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 12px 22px; border-radius: 6px">View full Star Nissan stock</a>
+          <a class="btn" href="{{ nissanWa }}" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 10px 20px; border-radius: 6px; border: 2px solid #FFFFFF">Ask Lerato on WhatsApp</a>
+        </div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 36px">
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="3">
+        <div style="min-width: 0">
+          <sc-if value="{{ g.showHeader }}" hint-placeholder-val="{{ true }}">
+            <button type="button" onClick="{{ g.toggle }}" aria-expanded="{{ g.open }}" style="{{ g.headStyle }}">
+              <span style="font-family: Montserrat, Inter, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: 0.06em; text-transform: uppercase">{{ g.brand }}</span>
+              <span style="color: #B7B9C2; font-size: 15px; margin-left: auto">{{ g.countLabel }}</span>
+              <span style="color: #FF4A50; font-size: 18px; width: 20px; text-align: center">{{ g.arrow }}</span>
+            </button>
+          </sc-if>
+          <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px">
+        <sc-for list="{{ g.cars }}" as="car" hint-placeholder-count="1">
+          <div style="flex: 1 1 100%; min-width: 0; background: #16161A; border: 1px solid #2A2A31; border-radius: 10px; overflow: hidden; display: flex; flex-wrap: wrap">
+            <div style="flex: 1 1 440px; min-width: 0; background: #0F0F12">
+              <sc-if value="{{ car.hasPhotos }}" hint-placeholder-val="{{ true }}">
+                <div>
+                  <div style="position: relative"><button type="button" onClick="{{ car.zoom }}" aria-label="View photo full screen" style="display: block; position: relative; width: 100%; padding: 0; border: 0; background: #0F0F12; cursor: zoom-in"><img src="{{ car.mainPhoto }}" alt="{{ car.name }}" style="display: block; width: 100%; max-height: 540px; object-fit: contain; background: #0F0F12"><span style="position: absolute; right: 12px; bottom: 12px; background: rgba(10,10,12,0.78); color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px">Full screen</span></button>
+                    <sc-if value="{{ car.multi }}" hint-placeholder-val="{{ true }}">
+                      <button type="button" onClick="{{ car.prev }}" aria-label="Previous photo" style="position: absolute; top: 50%; transform: translateY(-50%); min-width: 48px; min-height: 48px; border-radius: 50%; border: 0; background: rgba(10,10,12,0.72); color: #FFFFFF; font-size: 28px; cursor: pointer; z-index: 2; left: 10px">&#8249;</button>
+                      <button type="button" onClick="{{ car.next }}" aria-label="Next photo" style="position: absolute; top: 50%; transform: translateY(-50%); min-width: 48px; min-height: 48px; border-radius: 50%; border: 0; background: rgba(10,10,12,0.72); color: #FFFFFF; font-size: 28px; cursor: pointer; z-index: 2; right: 10px">&#8250;</button>
+                    </sc-if>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 12px">
+                    <sc-for list="{{ car.thumbs }}" as="t" hint-placeholder-count="8">
+                      <button type="button" onClick="{{ t.pick }}" aria-label="Show photo {{ t.n }}" style="{{ t.style }}"><img src="{{ t.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ car.noPhotos }}" hint-placeholder-val="{{ false }}">
+                <div style="min-height: 320px; height: 100%; box-sizing: border-box; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; background: linear-gradient(160deg, #1F1F25 0%, #0A0A0C 75%); border-bottom: 4px solid #D91E26">
+                  <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8D99">Photos coming soon</div>
+                  <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; letter-spacing: -0.02em">{{ car.name }}</div>
+                </div>
+              </sc-if>
+            </div>
+            <div style="flex: 1 1 400px; min-width: 0; padding: 28px; box-sizing: border-box">
+              <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">{{ car.tag }}</div>
+              <h3 style="margin: 8px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.1; letter-spacing: -0.01em">{{ car.name }}</h3>
+              <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 10px 0 0">
+                <span style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-size: 28px">{{ car.price }}</span>
+                <sc-if value="{{ car.hasWas }}" hint-placeholder-val="{{ true }}">
+                  <span style="color: #8A8D99; text-decoration: line-through; font-size: 17px">{{ car.wasPrice }}</span>
+                </sc-if>
+                <sc-if value="{{ car.hasWas }}" hint-placeholder-val="{{ true }}">
+                  <span style="background: #D91E26; color: #FFFFFF; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px">{{ car.discount }}</span>
+                </sc-if>
+              </div>
+              <sc-if value="{{ car.hasMonthly }}" hint-placeholder-val="{{ true }}">
+                <div style="margin-top: 6px; color: #B7B9C2; font-size: 15px">{{ car.monthly }}</div>
+              </sc-if>
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 20px; font-size: 15px; color: #B7B9C2">
+                <sc-for list="{{ car.specs }}" as="sp" hint-placeholder-count="6">
+                  <div style="display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #2A2A31; padding-top: 8px"><span>{{ sp.label }}</span><span style="color: #FFFFFF; text-align: right">{{ sp.value }}</span></div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ car.hasVariants }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 24px">
+                  <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Variants and prices</div>
+                  <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px">
+                    <sc-for list="{{ car.variants }}" as="v" hint-placeholder-count="3">
+                      <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-top: 1px solid #2A2A31; padding-top: 10px">
+                        <div style="min-width: 0">
+                          <div style="font-weight: 600">{{ v.name }}</div>
+                          <div style="font-size: 14px; color: #B7B9C2">{{ v.note }}</div>
+                        </div>
+                        <div style="flex: none; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; white-space: nowrap">{{ v.price }}</div>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+              <sc-if value="{{ car.hasFeatures }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top: 24px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Features</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px">
+                <sc-for list="{{ car.features }}" as="f" hint-placeholder-count="6">
+                  <span style="background: #1F1F25; border: 1px solid #2A2A31; border-radius: 999px; padding: 6px 14px; font-size: 14px">{{ f }}</span>
+                </sc-for>
+              </div>
+              </sc-if>
+              <sc-if value="{{ car.hasDescription }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 24px 0 0; color: #B7B9C2; white-space: pre-line">{{ car.description }}</p>
+              </sc-if>
+              <sc-if value="{{ car.hasLink }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ car.link }}" style="display: inline-block; margin-top: 20px; color: #FF4A50; font-weight: 600; padding: 8px 0">Full specifications on chery.co.za</a>
+              </sc-if>
+              <a class="btn" href="{{ car.enquire }}" style="display: block; margin-top: 24px; text-align: center; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 20px; border-radius: 6px">Enquire on WhatsApp</a>
+              <button class="btn" onClick="{{ car.toggleMail }}" style="font: inherit; cursor: pointer; display: block; width: 100%; box-sizing: border-box; margin-top: 12px; text-align: center; background: transparent; color: #FFFFFF; font-weight: 600; padding: 13px 20px; border-radius: 6px; border: 2px solid #FFFFFF">Enquire by email</button>
+              <sc-if value="{{ car.mailOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top: 12px; background: #FFFFFF; color: #0A0A0C; border-radius: 10px; padding: 16px">
+                  <div style="font-weight: 700">Email this enquiry to Lerato</div>
+                  <p style="margin: 6px 0 0; font-size: 14px; color: #3C3C45">Copy the message, then send it to <strong style="overflow-wrap: anywhere">leraton@starmotor.co.za</strong> from your email app.</p>
+                  <textarea readonly="readonly" rows="8" style="box-sizing: border-box; width: 100%; margin-top: 10px; padding: 10px; font: inherit; font-size: 13px; border: 1px solid #C9C9D1; border-radius: 6px; background: #F4F4F6; color: #0A0A0C">{{ car.enquireText }}</textarea>
+                  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px">
+                    <button class="btn" onClick="{{ car.copyMail }}" style="font: inherit; cursor: pointer; background: #D91E26; color: #FFFFFF; font-weight: 600; padding: 12px 20px; border-radius: 6px; border: 0">{{ car.copyLabel }}</button>
+                    <a class="btn" href="{{ car.enquireMail }}" style="display: inline-block; color: #0A0A0C; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 6px; border: 2px solid #0A0A0C">Open in Gmail</a>
+                  </div>
+                </div>
+              </sc-if>
+              <a class="btn" href="#test-drive" onClick="{{ car.book }}" style="display: block; margin-top: 12px; text-align: center; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 20px; border-radius: 6px; border: 2px solid #FFFFFF">Book a test drive</a>
+            </div>
+          </div>
+        </sc-for>
+          </div>
+          </sc-if>
+        </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTest }}" hint-placeholder-val="{{ false }}">
+  <!-- TEST DRIVE -->
+  <div style="background: #F4F4F6; color: #0A0A0C">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <div style="flex: 1 1 340px; min-width: 0">
+          <h2 style="margin: 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Book a test drive</h2>
+          <p style="margin: 20px 0 0; max-width: 440px; color: #3C3C45; font-size: 18px">Pick a car and a time that suits you. Send the request to Lerato and she will confirm your booking with you.</p>
+          <p style="margin: 16px 0 0; max-width: 440px; color: #3C3C45; font-size: 16px">Prefer to talk? Call <strong style="font-weight: 600">0846272685</strong>.</p>
+        </div>
+        <div style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #E2E2E8; border-radius: 10px; padding: 28px; box-sizing: border-box">
+          <div style="display: flex; flex-wrap: wrap; gap: 18px">
+            <div style="flex: 1 1 200px; min-width: 0">
+              <label for="td-name" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Your name</label>
+              <input id="td-name" type="text" value="{{ tName }}" onInput="{{ setName }}" autocomplete="name" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #0A0A0C; background: #FFFFFF; border: 1px solid #B9B9C4; border-radius: 6px">
+            </div>
+            <div style="flex: 1 1 200px; min-width: 0">
+              <label for="td-phone" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Phone number</label>
+              <input id="td-phone" type="tel" value="{{ tPhone }}" onInput="{{ setPhone }}" autocomplete="tel" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #0A0A0C; background: #FFFFFF; border: 1px solid #B9B9C4; border-radius: 6px">
+            </div>
+            <div style="flex: 1 1 100%; min-width: 0">
+              <label for="td-car" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Which car?</label>
+              <select id="td-car" value="{{ tCar }}" onChange="{{ setCar }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #0A0A0C; background: #FFFFFF; border: 1px solid #B9B9C4; border-radius: 6px">
+                <sc-for list="{{ carOptions }}" as="o" hint-placeholder-count="5">
+                  <option value="{{ o.value }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div style="flex: 1 1 200px; min-width: 0">
+              <label for="td-date" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Preferred date</label>
+              <input id="td-date" type="date" value="{{ tDate }}" onInput="{{ setDate }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #0A0A0C; background: #FFFFFF; border: 1px solid #B9B9C4; border-radius: 6px">
+            </div>
+            <div style="flex: 1 1 200px; min-width: 0">
+              <label for="td-time" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Preferred time</label>
+              <select id="td-time" value="{{ tTime }}" onChange="{{ setTime }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #0A0A0C; background: #FFFFFF; border: 1px solid #B9B9C4; border-radius: 6px">
+                <sc-for list="{{ timeOptions }}" as="o" hint-placeholder-count="3">
+                  <option value="{{ o.value }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px">
+            <a class="btn" href="{{ waHref }}" style="display: inline-block; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 26px; border-radius: 6px">Send request on WhatsApp</a>
+            <button class="btn" onClick="{{ toggleMail }}" style="font: inherit; cursor: pointer; background: transparent; color: #0A0A0C; font-weight: 600; padding: 13px 24px; border-radius: 6px; border: 2px solid #0A0A0C">Send request by email</button>
+          </div>
+          <sc-if value="{{ mailOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top: 20px; background: #F4F4F6; border: 2px solid #0A0A0C; border-radius: 10px; padding: 20px">
+              <div style="font-weight: 700">Email this request to Lerato</div>
+              <p style="margin: 8px 0 0; font-size: 14px; color: #3C3C45">1. Copy the message. 2. Open your email app and send it to <strong>leraton@starmotor.co.za</strong>.</p>
+              <textarea readonly="readonly" rows="9" style="box-sizing: border-box; width: 100%; margin-top: 12px; padding: 12px; font: inherit; font-size: 14px; border: 1px solid #C9C9D1; border-radius: 6px; background: #FFFFFF; color: #0A0A0C">{{ mailBody }}</textarea>
+              <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px">
+                <button class="btn" onClick="{{ copyMail }}" style="font: inherit; cursor: pointer; background: #D91E26; color: #FFFFFF; font-weight: 600; padding: 13px 24px; border-radius: 6px; border: 0">{{ copyLabel }}</button>
+                <a class="btn" href="{{ mailHref }}" style="display: inline-block; color: #0A0A0C; text-decoration: none; font-weight: 600; padding: 11px 22px; border-radius: 6px; border: 2px solid #0A0A0C">Open in Gmail</a>
+              </div>
+            </div>
+          </sc-if>
+          <p style="margin: 16px 0 0; font-size: 14px; color: #5A5A66">WhatsApp opens with your details filled in, or choose email to copy them.  Your booking is only confirmed once Lerato replies.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTrade }}" hint-placeholder-val="{{ false }}">
+  <!-- TRADE-IN -->
+  <div style="background: #16161A">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+        <div style="flex: 1 1 360px; min-width: 0">
+          <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Trade-in</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Trade in your car with the AutoBid app</h2>
+          <p style="margin: 20px 0 0; max-width: 520px; color: #B7B9C2; font-size: 18px">Get a value for your current car on the AutoBid app, then put it towards your next one. Lerato can take you through the rest.</p>
+        </div>
+        <div style="flex: 1 1 340px; min-width: 0; background: #0A0A0C; border: 1px solid #2A2A31; border-radius: 10px; padding: 28px; box-sizing: border-box">
+          <a class="btn" href="https://www.autobid.co.za/" target="_blank" rel="noopener" style="display: block; text-align: center; background: #FFFFFF; color: #0A0A0C; text-decoration: none; font-weight: 700; padding: 18px 20px; border-radius: 6px">Get your value on AutoBid</a>
+          <div style="margin-top: 10px; text-align: center; color: #8A8D99; font-size: 14px">www.autobid.co.za</div>
+          <a class="btn" href="{{ waTrade }}" style="display: block; margin-top: 16px; text-align: center; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 20px; border-radius: 6px">Ask Lerato about your trade-in on WhatsApp</a>
+          <div style="margin-top: 12px; text-align: center; color: #B7B9C2; font-size: 15px">0846272685</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isFinance }}" hint-placeholder-val="{{ false }}">
+  <!-- FINANCE -->
+  <div style="background: #0A0A0C; color: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+        <div style="flex: 1 1 340px; min-width: 0">
+          <div style="font-size: 14px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Finance</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">Work out your monthly payment</h2>
+          <p style="margin: 20px 0 0; max-width: 440px; color: #B7B9C2; font-size: 18px">Pick a car or type a price, then change the deposit, term, interest rate and balloon to see an estimate.</p>
+          <div style="margin-top: 22px; max-width: 440px">
+            <div style="font-size: 14px; font-weight: 600; color: #FFFFFF">Finance is available through all major banks</div>
+            <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px">
+              <span style="padding: 7px 14px; border: 1px solid #3A3A43; border-radius: 999px; font-size: 14px; color: #D5D7DE">Standard Bank</span>
+              <span style="padding: 7px 14px; border: 1px solid #3A3A43; border-radius: 999px; font-size: 14px; color: #D5D7DE">Absa</span>
+              <span style="padding: 7px 14px; border: 1px solid #3A3A43; border-radius: 999px; font-size: 14px; color: #D5D7DE">FNB / WesBank</span>
+              <span style="padding: 7px 14px; border: 1px solid #3A3A43; border-radius: 999px; font-size: 14px; color: #D5D7DE">Nedbank / MFC</span>
+              <span style="padding: 7px 14px; border: 1px solid #3A3A43; border-radius: 999px; font-size: 14px; color: #D5D7DE">IMAS Finance House</span>
+            </div>
+          </div>
+          <p style="margin: 16px 0 0; max-width: 440px; color: #8A8D99; font-size: 14px">This is an estimate only. The rate you get depends on your bank and credit record, and the figure leaves out initiation and service fees. All finance is subject to credit approval.</p>
+          <div style="margin-top: 28px; max-width: 440px; background: #16161A; border: 1px solid #2A2A31; border-left: 4px solid #E10B17; border-radius: 10px; padding: 22px 24px; box-sizing: border-box">
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Finance partner</div>
+            <div style="margin-top: 8px; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: 24px; line-height: 1.15">IMAS Finance House</div>
+            <p style="margin: 10px 0 0; color: #B7B9C2; font-size: 15px">Along with the major banks, you can also ask Lerato about vehicle finance through IMAS Finance House. Terms and rates depend on your credit record, and all finance is subject to credit approval.</p>
+            <a class="btn" href="https://www.imasfinance.co.za/" style="display: inline-block; margin-top: 16px; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 11px 20px; border: 1px solid #FF4A50; border-radius: 6px">Visit IMAS Finance House</a>
+          </div>
+        </div>
+        <div style="flex: 1 1 420px; min-width: 0; background: #16161A; border: 1px solid #2A2A31; border-radius: 10px; padding: 28px; box-sizing: border-box">
+          <div style="display: flex; flex-wrap: wrap; gap: 18px">
+            <div style="flex: 1 1 100%; min-width: 0">
+              <label for="fn-car" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #D5D7DE">Car</label>
+              <select id="fn-car" value="{{ fCar }}" onChange="{{ setFCar }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #FFFFFF; background: #0A0A0C; border: 1px solid #3A3A43; border-radius: 6px">
+                <sc-for list="{{ finCarOptions }}" as="o" hint-placeholder-count="5">
+                  <option value="{{ o.value }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div style="flex: 1 1 100%; min-width: 0">
+              <label for="fn-price" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #D5D7DE">Price of the car (R)</label>
+              <input id="fn-price" type="number" inputmode="numeric" min="0" value="{{ fPrice }}" onInput="{{ setFPrice }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #FFFFFF; background: #0A0A0C; border: 1px solid #3A3A43; border-radius: 6px">
+            </div>
+            <div style="flex: 1 1 140px; min-width: 0">
+              <label for="fn-dep" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #D5D7DE">Deposit (%)</label>
+              <input id="fn-dep" type="number" inputmode="decimal" min="0" max="90" value="{{ fDep }}" onInput="{{ setFDep }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #FFFFFF; background: #0A0A0C; border: 1px solid #3A3A43; border-radius: 6px">
+            </div>
+            <div style="flex: 1 1 140px; min-width: 0">
+              <label for="fn-term" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #D5D7DE">Term (months)</label>
+              <select id="fn-term" value="{{ fTerm }}" onChange="{{ setFTerm }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #FFFFFF; background: #0A0A0C; border: 1px solid #3A3A43; border-radius: 6px">
+                <sc-for list="{{ termOptions }}" as="o" hint-placeholder-count="5">
+                  <option value="{{ o.value }}">{{ o.label }}</option>
+                </sc-for>
+              </select>
+            </div>
+            <div style="flex: 1 1 140px; min-width: 0">
+              <label for="fn-rate" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #D5D7DE">Interest rate (% a year)</label>
+              <input id="fn-rate" type="number" inputmode="decimal" min="0" max="40" step="0.05" value="{{ fRate }}" onInput="{{ setFRate }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #FFFFFF; background: #0A0A0C; border: 1px solid #3A3A43; border-radius: 6px">
+            </div>
+            <div style="flex: 1 1 140px; min-width: 0">
+              <label for="fn-bal" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #D5D7DE">Balloon (%)</label>
+              <input id="fn-bal" type="number" inputmode="decimal" min="0" max="60" value="{{ fBal }}" onInput="{{ setFBal }}" style="box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; font: inherit; color: #FFFFFF; background: #0A0A0C; border: 1px solid #3A3A43; border-radius: 6px">
+            </div>
+          </div>
+          <div style="margin-top: 24px; background: #0A0A0C; border: 1px solid #2A2A31; border-radius: 8px; padding: 20px">
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Estimated monthly payment</div>
+            <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-size: clamp(30px, 6vw, 42px); margin-top: 6px">{{ fMonthly }}</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; color: #B7B9C2; font-size: 15px">
+              <span>Deposit: {{ fDepAmt }}</span>
+              <span>Balloon: {{ fBalAmt }}</span>
+              <span>Amount financed: {{ fLoanAmt }}</span>
+            </div>
+          </div>
+          <a class="btn" href="{{ fWa }}" style="display: block; margin-top: 20px; text-align: center; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 20px; border-radius: 6px">Ask Lerato about finance on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- CONTACT -->
+  <sc-if value="{{ isReviews }}" hint-placeholder-val="{{ false }}">
+  <!-- REVIEWS -->
+  <div style="background: #0A0A0C; color: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px">
+        <div style="min-width: 0; max-width: 700px">
+          <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Customer reviews</div>
+          <h2 style="margin: 12px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">What customers say about Lerato</h2>
+          <p style="margin: 16px 0 0; color: #B7B9C2">{{ reviewCount }} real reviews of CARMAX Vanderbijlpark on Google and AutoTrader that name Lerato.</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=CarMax+Vanderbijlpark" style="display: inline-block; background: #D91E26; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 6px">Reviews on Google</a>
+          <a class="btn" href="https://www.autotrader.co.za/dealer/carmax/103888" style="display: inline-block; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 6px; border: 2px solid #FFFFFF">Reviews on AutoTrader</a>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 20px; margin-top: 40px">
+        <sc-for list="{{ reviewsShown }}" as="r" hint-placeholder-count="6">
+          <div style="min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; background: #16161A; border: 1px solid #2A2A31; border-top: 3px solid #D91E26; border-radius: 10px; padding: 24px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="flex: none; width: 44px; height: 44px; border-radius: 50%; background: #D91E26; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px">{{ r.initial }}</span>
+              <span style="min-width: 0">
+                <span style="display: block; font-weight: 700; overflow-wrap: anywhere">{{ r.name }}</span>
+                <span style="display: block; font-size: 13px; color: #B7B9C2">{{ r.source }}</span>
+              </span>
+            </div>
+            <div style="margin-top: 14px; color: #FF4A50; font-size: 18px; letter-spacing: 0.12em">{{ r.stars }}</div>
+            <p style="margin: 10px 0 0; font-size: 16px; line-height: 1.6; color: #E8E8EC">&ldquo;{{ r.text }}&rdquo;</p>
+            <div style="flex: 1">
+              <sc-if value="{{ r.isLong }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ r.toggle }}" style="font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; background: none; border: 0; padding: 8px 0 0; color: #FF4A50">{{ r.toggleLabel }}</button>
+              </sc-if>
+            </div>
+            <a href="{{ r.link }}" style="margin-top: 18px; font-size: 14px; font-weight: 600; color: #FFFFFF; text-decoration: none; border-bottom: 2px solid #D91E26; align-self: flex-start">{{ r.linkLabel }}</a>
+          </div>
+        </sc-for>
+      </div>
+      <sc-if value="{{ reviewsHasMore }}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top: 32px; text-align: center">
+          <button class="btn" onClick="{{ toggleReviews }}" style="font: inherit; cursor: pointer; background: transparent; color: #FFFFFF; font-weight: 600; padding: 13px 28px; border-radius: 6px; border: 2px solid #FFFFFF">{{ reviewsMoreLabel }}</button>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+  <div style="background: #D91E26; color: #FFFFFF">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 96px 24px">
+      <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase">Sales Executive · Star Motor Group Vanderbijlpark</div>
+      <h2 style="margin: 12px 0 0; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; font-size: clamp(34px, 6vw, 64px); line-height: 1; letter-spacing: -0.025em; max-width: 760px; text-wrap: balance">Let's drive your future.</h2>
+      <p style="margin: 20px 0 0; max-width: 520px; font-size: 18px">The first chat is free. Tell Lerato what you are looking for and she will tell you what to do next.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px">
+        <a href="{{ waGeneral }}" style="flex: 2 1 320px; min-width: 0; background: #25D366; color: #0A0A0C; text-decoration: none; border-radius: 10px; padding: 22px 28px; display: flex; align-items: center; gap: 18px">
+          <span style="flex: none; width: 52px; height: 52px; border-radius: 50%; background: #0A0A0C; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.3 5.200 4.500 2.600 1 3.100.8 3.600.7.600-.1 1.800-.7 2-1.400.3-.7.3-1.300.2-1.400-.1-.1-.3-.2-.7-.4l-2.100-1c-.3-.1-.5-.2-.7.2l-1 1.200c-.2.200-.4.200-.7.100-.4-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.300-.2-.4 0-.5.200-.7l.5-.6.300-.5c.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5z"/></svg></span>
+          <span style="min-width: 0">
+            <span style="display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase">Message Lerato on WhatsApp</span>
+            <span style="display: block; font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-size: 26px; margin-top: 4px">0846272685</span>
+          </span>
+        </a>
+        <a href="mailto:leraton@starmotor.co.za?subject=Car%20enquiry%20from%20your%20website" style="flex: 1 1 260px; min-width: 0; background: #FFFFFF; color: #0A0A0C; text-decoration: none; border-radius: 10px; padding: 18px 24px">
+          <div style="font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #D91E26">Email Lerato</div>
+          <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-size: 18px; margin-top: 8px; overflow-wrap: anywhere">leraton@starmotor.co.za</div>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Star+Motor+Group+Vanderbijlpark" style="flex: 1 1 260px; min-width: 0; background: #0A0A0C; color: #FFFFFF; text-decoration: none; border-radius: 10px; padding: 18px 24px">
+          <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FF4A50">Visit · Open in Maps</div>
+          <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-size: 20px; margin-top: 8px">Star Motor Group Vanderbijlpark</div>
+        </a>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- FOOTER -->
+  <div style="background: #0A0A0C; color: #B7B9C2">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 14px">
+      <div>
+        <div style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; font-style: italic; color: #FFFFFF; font-size: 16px">Buy a Car with Lerato</div>
+        <div style="margin-top: 4px">Lerato works under Star Motor Group, Vanderbijlpark.</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px">
+        <span style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; color: #FFFFFF; font-size: 18px; letter-spacing: 0.02em">CAR<span style="color: #FF4A50">MAX</span></span>
+        <a href="https://www.carmax.co.za" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">www.carmax.co.za</a>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A8D99">Finance partner</span>
+        <span style="font-family: 'Montserrat', 'Inter', sans-serif; font-weight: 800; color: #FFFFFF; font-size: 16px">IMAS <span style="color: #FF4A50">Finance House</span></span>
+        <a href="https://www.imasfinance.co.za/" style="color: #FFFFFF; text-decoration: none; padding: 12px 0">www.imasfinance.co.za</a>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ lbClose }}" onTouchStart="{{ lbTs }}" onTouchEnd="{{ lbTe }}" role="dialog" aria-label="Photo viewer" style="position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.96); display: flex; align-items: center; justify-content: center">
+      <div style="position: absolute; inset: 0; overflow: auto; display: flex; -webkit-overflow-scrolling: touch">
+        <img src="{{ lbSrc }}" alt="{{ lbTitle }}" onClick="{{ lbToggleZoom }}" style="{{ lbImgStyle }}">
+      </div>
+      <button type="button" onClick="{{ lbClose }}" aria-label="Close full screen" style="position: absolute; top: max(12px, env(safe-area-inset-top, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); min-width: 48px; min-height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 26px; cursor: pointer">&#10005;</button>
+      <div style="position: absolute; bottom: max(16px, env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; background: rgba(10,10,12,0.78); border-radius: 999px; padding: 6px 8px">
+        <button type="button" onClick="{{ lbZoomOut }}" aria-label="Zoom out" style="min-width: 48px; min-height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 26px; cursor: pointer">&#8722;</button>
+        <span style="color: #FFFFFF; font-weight: 600; font-size: 14px; min-width: 44px; text-align: center">{{ lbZoomLabel }}</span>
+        <button type="button" onClick="{{ lbZoomIn }}" aria-label="Zoom in" style="min-width: 48px; min-height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 26px; cursor: pointer">+</button>
+      </div>
+      <div style="position: absolute; top: max(20px, env(safe-area-inset-top, 0px)); left: max(16px, env(safe-area-inset-left, 0px)); right: 76px; color: #FFFFFF; font-weight: 600; font-size: 15px; pointer-events: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ lbTitle }} &middot; {{ lbCount }}</div>
+      <sc-if value="{{ lbMulti }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ lbPrev }}" aria-label="Previous photo" style="position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); min-width: 52px; min-height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 28px; cursor: pointer">&#8249;</button>
+        <button type="button" onClick="{{ lbNext }}" aria-label="Next photo" style="position: absolute; right: max(10px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); min-width: 52px; min-height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.16); color: #FFFFFF; font-size: 28px; cursor: pointer">&#8250;</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <a href="{{ waGeneral }}" aria-label="Chat with Lerato on WhatsApp" style="position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); z-index: 50; display: flex; align-items: center; gap: 10px; background: #25D366; color: #0A0A0C; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,0.45); min-height: 48px">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#0A0A0C" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.3l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3 4.1c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1.1 2.8 1.2 3c.2.2 2.1 3.3 5.2 4.5 2.6 1 3.1.8 3.6.7.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.7-.4l-2.1-1c-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.4-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.4 0-.5.2-.7l.5-.6.3-.5c.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+
+</div>
+</template>
+
+<script>
+
+/* ---------- Tiny template engine (replaces the design tool's runtime) ---------- */
+class DCLogic {
+  constructor() { this.state = {}; this._q = false; }
+  setState(p) {
+    Object.assign(this.state, typeof p === 'function' ? p(this.state) : p);
+    if (this._q) return;
+    this._q = true;
+    Promise.resolve().then(() => { this._q = false; this._render(); });
+  }
+}
+
+
+class Component extends DCLogic {
+  renderVals() {
+    const tab = (this.state && this.state.tab) || 'new';
+    const st0 = this.state || {};
+    const sel = (this.state && this.state.photos) || {};
+    const B = '/_blob/';
+    const jetourPhotos = [
+      B + 'ad0c6bb5f2e35bfb28ed820f103acb19',
+      B + '0a4af80374d3a21b1c0319f96133f172',
+      B + '46ece612182e45c5c9309e0f8e5211e7',
+      B + '89b3fed356098f8c233dbe4de1013ffb',
+      B + '76485746929fd04a41f6db1225d771fd',
+      B + 'db02696d7a042a27a611c12f3e6508dc',
+      B + 'acdd8e67a3fbaa62dc118fcca33a963f',
+      B + '7102b0e442ed53044163a7438d074897',
+    ];
+    const jetour = {
+      id: 'jetour-t2',
+      dept: 'used',
+      tag: 'Demo car · CARMAX pre-owned',
+      name: '2026 Jetour T2 2.0T Xplora',
+      price: 'R 589 995',
+      monthly: 'Est. R 10 589 p/m',
+      photos: jetourPhotos,
+      specs: [
+        { label: 'Year', value: '2026' },
+        { label: 'Mileage', value: '2 000 km' },
+        { label: 'Drivetrain', value: '4x4' },
+        { label: 'Engine', value: '2.0 litre petrol' },
+        { label: 'Power', value: '180 kW' },
+        { label: 'Transmission', value: 'Automated dual clutch' },
+        { label: 'Top speed', value: '180 km/h' },
+        { label: 'Fuel consumption', value: '9.3 L/100 km (average)' },
+        { label: 'Estimated range', value: '753 km' },
+        { label: 'Colour', value: 'Silver' },
+        { label: 'Service record', value: 'Full' },
+      ],
+      features: ['Electric windows', 'Cruise control', 'Apple CarPlay', 'Android Auto', 'LED lights', 'Six airbags', 'ABS', 'ISOFIX child seat fittings'],
+      description: 'Meet the new Jetour T2 2.0T Xplora, a silver SUV with a bold presence and plenty of everyday appeal. Its 2.0 litre petrol engine delivers 180 kW, paired with an automated dual clutch transmission for smooth, confident progress. With a top speed of 180 km/h, it is ready for relaxed motorway journeys as well as lively trips around town.\n\nInside, enjoy the convenience of electric windows, cruise control and smartphone connectivity through Apple CarPlay and Android Auto. LED lights bring a modern touch, while six airbags, ABS and ISOFIX child seat fittings add reassurance for the whole crew. The T2 also comes with a full service record, making it an appealing choice for drivers who value a well documented vehicle.\n\nWith an average fuel consumption of 9.3 litres per 100 km and an estimated range of 753 km, this Jetour is set up for adventures beyond the daily commute. Discover the comfort, technology and distinctive character of the T2 Xplora at CARMAX in Gauteng.',
+    };
+    const R = '/_blob/';
+    const ranger = {
+      id: 'ford-ranger',
+      dept: 'used',
+      tag: 'Demo model · CARMAX pre-owned',
+      name: '2026 Ford Ranger 3.0D V6 Platinum 4x4 Auto Double-Cab',
+      price: 'R 919 900',
+      wasPrice: 'R 939 900',
+      discount: '2% off',
+      monthly: 'Est. R 16 511 p/m',
+      photos: ['ca4a281e74c2711c7ceb09873ee2dd59', 'd6d70de508840aab039df0d479f4b0b0', '6ea170eb22d29f9c61092d23fc74fbf6', 'c751a6851c95e899648d8688795071a6', '13883be21fe4adbd36fd9ff42b3ca6d0', '40e1c07b043f1b8f2a1e15050e421fd4', '084c693a7a263e49bd2f9c299024a207', '3ce7d21a7b1fbbaf803bcf181636e227', 'ce8583aa00ac0efc920006a7bb49cf8e', 'bf9d9f3e57fbe5d6bf5563ed0f8c3a4e', '3db3ec98133c8d23828ebaa3748a28e5', '1d33acb84e5ff2fe3eba9074d13314c1', 'b8d8ef9f65d58ec2ddd869b8bb4199d6', '113a80d9c792c9b7f4c86ad45d324f53', 'd4d0cc14862ccdaefc4cb36b4496dde7', '677dd3240e4fbd72682c3e5fd94d5eae'].map((id) => R + id),
+      specs: [
+        { label: 'Year', value: '2026' },
+        { label: 'Mileage', value: '1 624 km' },
+        { label: 'Body', value: 'Double-cab' },
+        { label: 'Drivetrain', value: '4x4' },
+        { label: 'Engine', value: '3.0 litre V6 diesel' },
+        { label: 'Power', value: '184 kW' },
+        { label: 'Transmission', value: 'Automatic' },
+        { label: 'Fuel consumption', value: '8.4 L/100 km (average)' },
+        { label: 'Average range', value: 'About 952 km' },
+        { label: 'Trim', value: 'Platinum' },
+        { label: 'Colour', value: 'Black' },
+      ],
+      features: ['Nine airbags', 'ABS', 'Double-cab layout', 'Platinum trim'],
+      description: 'Meet the stunning Ford Ranger 3.0D V6 Platinum 4x4 Auto Double-Cab, a true powerhouse designed for both work and adventure. Finished in sleek black, this new flagship pickup boasts a commanding presence on the road. Under the bonnet, it is powered by a robust diesel engine delivering 184 kW, paired with a smooth automatic transmission that offers effortless driving. The double-cab layout ensures ample space for passengers and gear, making it ideal for those who need versatility and comfort.\n\nSafety is paramount with nine airbags and standard ABS, providing peace of mind on every journey. Fuel efficiency is impressive, with an average range of around 952 km, and fuel consumption remains economical at just 8.4 litres per 100 km. The Platinum trim adds premium touches, making this pickup both stylish and functional.\n\nWith only minimal kilometres on the clock, it is practically brand new. Perfectly suited for Gauteng roads and terrain, this Ford Ranger is available now at CARMAX in Gauteng. Whether for work or play, the Platinum double-cab promises power, safety and style all in one formidable package.',
+    };
+    const everest = {
+      id: 'ford-everest',
+      dept: 'used',
+      tag: 'Pre-owned · CARMAX',
+      name: '2023 Ford Everest 2.0D Bi-Turbo Sport Auto',
+      price: 'R 619 900',
+      monthly: 'Est. R 11 126 p/m',
+      photos: ['b4e98da8d7a686d048c6b776cae05340', '43e3fa22d4d096839a84573c02735c5c', '409bb374c98fd95f6cb2ad8d5f2ff67c', '55e4c66b41e2b79fb124a8d3607e972d', '463d08d2f07f8e0c2785b1b460efd4de', '9498716c42ffae20167e3922d9ac16a3', '1e031c1dd50210a4f18188fab75acba0', '999cbff6c634f89b34e52a3c766e2856', '9cb2641026070668835c53163bd79ff4', '5735076f3bab7350ad0f22d053bd4a42', '059f83191e9ad3d9a55f902a5ef702bd'].map((id) => R + id),
+      specs: [
+        { label: 'Year', value: '2023' },
+        { label: 'Mileage', value: '51 300 km' },
+        { label: 'Seats', value: '7' },
+        { label: 'Engine', value: '2.0 litre bi-turbo diesel' },
+        { label: 'Power', value: '154 kW' },
+        { label: 'Transmission', value: 'Automatic' },
+        { label: 'Fuel consumption', value: '7.5 L/100 km (average)' },
+        { label: 'Estimated range', value: '1 013 km' },
+        { label: 'Trim', value: 'Sport' },
+        { label: 'Colour', value: 'Grey' },
+        { label: 'Condition', value: 'Excellent' },
+      ],
+      features: ['Seven seats', 'Six airbags', 'ABS'],
+      description: 'Meet the Ford Everest 2.0D Bi-Turbo Sport Auto, a confident SUV ready to make every journey feel like an adventure. Finished in smart grey and presented in excellent condition, it brings together bold styling, everyday comfort and capable performance. The automatic transmission makes driving smooth and easy, whether you are navigating busy streets or setting off on a longer trip.\n\nIts diesel engine delivers 154 kW of power, while an average fuel consumption of 7.5 litres per 100 kilometres and an estimated range of 1 013 kilometres help make longer outings more convenient. With six airbags and standard ABS, the Everest also offers reassuring safety features for you and your passengers.\n\nSpacious, versatile and full of presence, this Sport is a great companion for family plans, weekend escapes and the daily commute alike. Visit CARMAX in Gauteng to experience the Ford Everest for yourself.',
+    };
+    const everest24 = {
+      id: 'ford-everest-2024',
+      dept: 'used',
+      tag: 'Pre-owned · CARMAX',
+      name: '2024 Ford Everest 2.0D Bi-Turbo Sport Auto',
+      price: 'R 669 900',
+      monthly: 'Est. R 12 023 p/m',
+      photos: ['c231eca9d753ef286e40e56a0b0cfea9', 'b4057951248d4e806e4ec3f7e1605316', '934255b872c93e8280ef9b1c98745e33', '98d671f7173b363eea5299ced047e1ad', 'f3e07918eb66e66588b26e9107da14da', 'b4c638575ed71d64d7194019acdc29ed', '667efeb8badcaeb0feb6c54308012ba7', 'cf29ef2064c7ee52e9f4758d795b2f92', '615ddcb537d47e7da79b25c38c475f1b', '64b919214cf6a0ead4d3377edd8cd5b8', 'eb0029b825ff189e255d1a2a91297365', 'bc594038fc1a69793e9519aee75eebf2'].map((id) => R + id),
+      specs: [
+        { label: 'Year', value: '2024' },
+        { label: 'Mileage', value: '32 000 km' },
+        { label: 'Seats', value: '7' },
+        { label: 'Engine', value: '2.0 litre bi-turbo diesel' },
+        { label: 'Power', value: '154 kW' },
+        { label: 'Transmission', value: 'Automatic' },
+        { label: 'Fuel consumption', value: '7.5 L/100 km (average)' },
+        { label: 'Fuel range', value: 'Over 1 000 km' },
+        { label: 'Trim', value: 'Sport' },
+        { label: 'Colour', value: 'White' },
+      ],
+      features: ['Seven seats', 'Six airbags', 'ABS'],
+      description: 'Discover the striking Ford Everest 2.0D Bi-Turbo Sport Auto, a superb SUV that combines power, style and practicality. Finished in crisp white, this vehicle commands attention on the road with its sleek design and confident stance. Under the bonnet, it has a robust 154 kW diesel engine paired with a smooth automatic transmission, for a comfortable and effortless drive.\n\nThe Everest is packed with safety features, including six airbags and standard ABS, giving you peace of mind on every journey. With a fuel range of over 1 000 km and fuel consumption of just 7.5 litres per 100 km, it is designed for both long adventures and daily commutes.\n\nInside, you will find a spacious cabin tailored for comfort and convenience. Whether you are tackling off-road terrain or cruising city streets, the Everest\'s powerful performance and reliable handling make it a versatile choice. Available now at CARMAX in Gauteng.',
+    };
+    // New Chery range. Prices and specs are as listed on chery.co.za on 28 Nov 2026.
+    const CH = 'https://www.chery.co.za/models/';
+    // Photos by model id. Add each car's photo ids here as they come in.
+    const PHOTOS = { 'tiggo-8-phev': ['4da8218affbd8629e9b54659adacbda7','f5e5f91aee5da64cfc0fc8988e69aaf0','91b40e31a8afbc070d506f046d0bcad3','10ee6293e43d06ceca854d0d8a4cba7d','764edb45a888a860e962221c87f7d4a5','5b6adf555077ebc3f77302ee3f0f0d27','d59aaba96d80ccacc049fe991f2eefaf','4ed905c4e86f307ab724c2d7664417d5','663d3116e8a3fec6dda94b84473f2f65','e27ba40a32e9ca2e6cb1a11f82e91e21','166d29cdf0af41feb86ee6b588544976','752af8cbdded08322dab70b358ce82e2','4e25b7ff134df7e63dccae93475223c0','82fea5b5453d8dae071c7c305bdc143b','906bb0fe27cfd422b2e9d9af4166bc10','c1a2ab087652609f533f33ceba978e57','08fd3256154c93b9cddbf4f67f134ba0'], 'tata-curvv': ['8f1dcec440abd57e8e1c8292be98a090','e57f6797f4ee25f73c5bf6dc09e1e993','d57ab8acf80e15a63e1879995c0e9a9f','4c61ad0df903e19ac4adec2a14e2df0a','9112c039b48d5f27d39e539ee661da66','afa2d13ec2c8838acf33352cc37b053d','20a23471720675f7c0099bb7f4d15757','c38ac5d037d5b11be208928cf74e95d0','f2fcab0e490fca31c4e8d7c321940086','98fa47a663d1cd80e9de41fc81584101'], 'tata-punch': ['163e6a87bce160c261714b1b32bdf642','e5eabff97b98171d29c543280de4c404','9892aa653dee513b92a2a74ab21ca3d2','aac98d6bcd0b7eb0b657024d9b0efb0f','8eac98b1fa7478368610a820cc1d6dc2','bd377db5291b2a6dea651fd92d3fc633','50cac7c472a956601ce280123760e1f0','47423d631c0a1d1fd3c99fa20ac2a531'], 'tata-osprey': ['9410b8939d8000ae40dba5eb52002ede','8768a3c43e668c9d59f05340c7b3ef09','7c4e0317e493f77af915abe17deeb77e','7f565a52f7e3833e77425db0d6e3d4e1','8699472a455fca43f7c6256eb40177c8','5c036bde159a8ed26433410cb65cec73','4ebdde02e9a8200cf3f4054477ef6076','b30b8da183522c114c1160c23f006d1e','092b885d1f7b04a2f87056d3d87de1d2','b5d0637aab6e8ab51ec6dd565f3f298c','9d889dfa60ee84508961e1cf095fca4f','72d0ec9a48ee1dfd4c967f4b2ae467b6'], 'tata-harrier': ['d2f0ae570b18c383d752c42437e89e28','a06041e6472954613c4e2f13b887e7da','8ca65195eb6444cd300509c472d0593d','6d0e717ca91a78e6e100e578872c2bf0','a0ef86787e60b2e854177b347a416fb6','37bd94cf16738b8858ed84fec8a7fcd3','648fe53f7f7085135795156b66dda0c6','624c18f545de14c5ec76122b2cbc5f8d'], 'tata-tiago': ['a3b9bb78bafafdacf2e9fd2ec573a458','df6d89150bc46db8456553c580de199e','77471a3cd6530204672bdb64a7bcf76f','4622677af5ad53c8fc95abdbd917fae0','24e0f8ec296a654faa4f1e7767b2e65c','48c074d30b5590ee90e54d1b715c88a3'], 'jetour-new-t2': ['ca7d619206b698557e376bdba93ac18a','f0fd95b96275641c520d054eaaee9bd1','cba409f58aa446a90f8ee0a5e9f73cc2','0f8e552e16d30b9492fc22a26017aab4','a0d434662709b08b2e723b657d4a5a55','aef88c18d20b333d72353509083a8bff','c4e37f1b6cad276c0f2a83a570f54f7f','ca78a2313f68ca8baeabaf89b40914ac','13048f05eb5684450f9c1a03153a5bb4','2dd977fed58535504b8716e4a513af17','bd25703d909f06d301cd4d7ec222832e','e5fd757d55342631c90e1124b6afd901'], 'jetour-new-t2-idm': ['3528eeb92e3bb53a464a1bb9e500f332','7a35c275dec58fd7b636883d547bf0ce','d3a275d4dd2d79f91e4f9d7a5b26a5c2','0cca239589cf81f04de0cc90c60089ab','26a522e64a7e9ec7d53f0d5e32ee2739','65a4a79e77a90789490b0831529620ce','801d940edfa9ec843b7aa9ecf7fb6852','a575899b2c7caf833d4f30ca0f632c1e','9fb5c32e75b3aa6ae262d7645db0a57a'], 'jetour-new-t1-idm': ['8f62aa8bf8628bfdc90221e94b54f0aa','67be22c2e377ae6da56956f415e1ac85','ba619b35baadeb652e6bf8d320709288','b60da5d245ea638bb47e6daffe77aa14','3711a00783a723e21659bab15af9db2b','298903ca5fc1ec55734f358376b5ddb9','d50ea5cede8d32a2ad4b3fe5f2c25b8f','8d3c6a75ca62449e4e466085c554da40','978d977cc3fda2ef11af69c2c6f42512','30bee15ce6d0513c8bf24eadc6c4deec','18ff48c1002e32a538a4f17ccfa5c55a'], 'jetour-new-t1': ['e1d15519aaae8339a7085db6edf73946','dc7f1789a811628f8188ed7ab2bbdb68','32daf0f2ac9a1cd40f180b55ff8627da','63c690e3ad817658d5952bd3ef0dcb01','27f3fb2e3b6b243f09e1a66d39d8676f','607037a03c30b618f95597d38f39a24f','baaa2f702b57becdeb9b08863e1111e2','d1d8cf73d1f83d6b1ccb6a88940bbdfe','f897d462409c76ba5a2ed204dbbb5c2c','ed7c3c0dd76aa4f24153bdd83f7f4f5d','e0593b27c4ed3fb34c5f6de7ad5d8f45','71cf7e9a08be92025814357e418a3ec4','8b2824b0c12f7160c7e3c39b74bf495d','7193e11340771e8806c62b8155a2fa61','49fc91293bf5ff5c2ecfd312fa9d304b'], 'jetour-new-x70': ['7d6fd624f72ec8b22203ccd6ef62a1c0','f87bc73cbdaee829f689b650a268d00f','82fff7548f30f00a334f9891f59aaa90','0f5ec97f1868aa439858dc762a8677b2','d45830ca690ab56ee2245ac07728a989','10ef1dc7ca8839fef2fb1f8882df7228','43397e9a187add48e68e58368a736611','e7b0d03bc2d47fa599caab86bcfdc968','6f5cd7136d67352d14a5587bff86ea56','e26aef6e76f4d0d82affe89625702dd4','5e6a3fbb422a2c471e15890504dd274e'], 'jetour-new-dashing': ['e8a34faf2a6958e0e5133ed1e882a66f','df9825ce6576ca7a8e5251bb13e56b9e','f8dce5a5ec5d4c641a46e0f3a554f99e','77bddcc814b6cc629afa64b5bb031529','aa7255ca3ffe40f69f92631c0f0336db','fd8adaec5904e9a6de3312cc212fd127','e5249aac731e3d04c66914c55603935a','1d17dc49269ec675f367e7ca0b44a538','5e93aa85ab61c0b2cba84c88d709f82e','cf521c376c0a5bce42f77d922449cc3c','ba55be62a9587d650e3d08c00c33fa88','2d9a6bca96a2fcb76c1698ba4e6612c1','b8e055786d62747f21d7490707b32877','daffb2bf734924869b99fa58a26f9327','3754336ee18c0f2ef117a9b5f4432a54','f43bd91cf9a62326613abaa0b6e99281','342653f0907de602f0dc651b88e32c21','ab60fcd6d08b0c8c2cf07c92d6884bc7','170d37c24f3fe2c72c8831993f6cee2f'], 'jaecoo-j5-hev': ['ffd7581f4713abcadd683cdb13c05321','323f38a807baddbda0ba59b449bcb9f4','183c4aa6f87699ced8b39c757b932295','67fa7b40f9f534ed784511b969079d40','e968e77da2841b94838cb0c15bbbc2eb','e676fe00ca5eff4490328fc01ea771c5','4f0fc18da6bbcfc4f78f9ce9c0747086','780f12fe4957c134ff60cc053ec414c1','57223c586bb088cfb4af879f94ce5bee','32ea23c389fafde4a07ecc59e1a6020a'], 'jaecoo-j7-shs': ['0c394a2bb48a94f7368d539193de7257','7a262e62e3868de63a5613a1a9c310a2','3984fd3bbdc4bf9024c16c895b61a775','27955cecb0c5c08376e541570db55c50','36b39c6b8137929ffbcef3299240af6c','ac720652b9f7e50d0d6bc8b845d723d6','39306e1a91a8ed58f7bd52446abe321d','1c34c655d350e6e37e070a0f10752890','eeea4d1cb3711c6d988c615b36e17dc0','61e6978e584ef595b48753335782b80c','42c8f76f10db3bd8ca22f7f286e7ba99','2a6310e8ae37dc91d067bd69d589acba','2e7be9d47187960b8e93826cfc560370','7cc98886317dfaa92147ea44b280100f'], 'jaecoo-j7': ['e74b1bf90e2cb6b01cfe3e071ebe7455','14c54e145350ed86bac0563a3c244e6f','f3fa59c7ac0be3e9b82ddadd215888ce','462353ca3bb445aad35a80fb4ae0a9f5','2222cc340a76b3be1f54af965c7dc56f','91287d146468ed92c01cb07ef7033435','893383227036e020ffacc8f84fc34137','a78e2dd4a34339b607affc17dd1f57cf','ec037f42934e8743bc25a386260e9a01','a209cb870f1b7aed409d1baf6a4dbbf7','f03337c7706220beaeda9b708b381996','0940221fbdcc6d91db1d73836b8e6d50','6f06bffcf86ef255f6722c19f5a7ff50'], 'jaecoo-j5-bev': ['eee7dd78c64090c4978fb17cae13c538','637625a5f7f0f380ff743c99b1df5271','c41c1aafa33c597b6be1cc56bd6e0558','429ba9d215b21853489b71e0bb87c91c','255b386ef3367f010bfbc6e41de7110e','3b1d3b4b02a9cae9c7b7196c66efd68d','bf1fbdeea2ce9de7d4971bb719d516ec','4674393cf46315664c114186ef907560','c545d70ea66bbc4a5a5632e89042f7f7','e6d935d8892c0cc3710f4687427ee1e5','efb4e20482fb895f54e0eb3b1a966200','c17c3a353aacc0e58cdc95ba18bd0dec','55d5c461a99ffc18ea21ed36852d9408','af5be834ad4141c0a8acf808d4dda418'], 'jaecoo-j5': ['c2199c5593f622c9af65e0808a9a6166','cbd4516a30a48ce00c41b3af52b835cb','6c06e3d474474ee93e6bc81b753ff3df','7606d8487a79ca0d0ba99f4884ca48ac','2329f9cdbc8b397b71a1a1dade5b0c9c','5188199156f5762274042628f5ed673a','221619272bbd837adab7b3640a6bee3e','c446e18ce4283a11ef363774ef0ef323','6ae02e8f2ad1cd6b91566142c042b857','6b038ea7d5933339eee51245f72fe551','3ef8fa866c463c99f3dfcae4b37b66c5'], 'tiggo-8-pro-ls': ['1e6865dfd6bbaf32950d97670b99d6d1','0942821069dd84dd1e6be1f867237759','7bf21e57db954ac65fea9f9d5ebf0f84','7aaa46b1cf35f155eb72750f9144ee7a','f05e6bf0e4d435f58fb7a97bc5987f09','f1ef3292450678779ae06b3203b059dc','f4235e5d1e0423874488d51b79970c8d','37cb2aa1bc3e7d5d37026059851edb93','0fa863c0f36d3d42a643dc8fbfec91c7','6579c67ce69e7d245cd525d2f26b248d'], 'tiggo-8-pro-max': ['5ef1af5b12577f80e6a8aa0c286b01d7','b01f6755fc9cb5034e9097baf184bf3c','b4bdd13143cf8f944b4551923c639f09','5ffba9c90d53188620d17115e5f6514b','a2ef54aac1024a3b97367ceb604588e3','8a9873991f0e5db1c6ef6b6f7a38a21c','62d158e67dd57440e4123cb2b245c0f6'], 'omoda-c9-phev': ['2a7ab537787b0a67a6e29607a1fde081','77b984fb3fb8332b4e72a8e0ec480a79','f7e8ad2959ceb17ea1cb7d7f33ac2cb8','6f3bae8d77725d23e1e0b057210c7817','8dd5b1e59dbf104128bf06666ac51e41','09ae316e0360ba39cba7b6df8babc6cf','9722aadd1ac1f825b11d565bcb55ec8b'], 'omoda-c9': ['5586cb4355f3c859de40376be16243ce','56d9965071fd2f2d423b714a0619e5c4','ba93de8f110c73ce95bfbef45bc6ddc3','a112bfbcaaefcbc31b4d9c3aee84a228','659e6c3f20aaf6d66cf0a4d093b05ed0','d5c4184e1b5975104dd40acce648863b','7dfea8be0773a5ae1347f1e3e0d2596b','b653bb1f37ac714499dcb16a47d08e09'],
+      'omoda-c7-phev': ['0ad52a04d1afc27f3ca405d6278c332b', '55dc6c5e03c84d080cfffc2555e60415', 'ed8ea1e7cf9dc715796f53c759b0f71a', 'ba984a38ebbc311bc189e68a409d244f', '1ffc2e3f62a29f37b7cd01d082164dc5', 'a71586f2f443a05ccc03f6119312580b', 'b488f007992be202f3bbd91ed57fc416', 'b5f3f14ab204a0da35b5b52884b10ee2', '2f23d9fa6727d3737ec9ff0d94bc67d7', '6405ab5b4aff9d6d8b0f930b6766e71d', 'f12dc560d1647d33d8a0b5d2fa4a2e95', '2d69027affb96c34e3f00230d8a1977d', 'c770b14ec68027eb82702a035957891b', 'c648d229b3daf038a266419bead53f15', '8183e3afe62338ed12147785340ceacd', '1a4a0df75a3f56bde55cfc6b1e8adbe9', 'a012ef6bb65dc4014bc1b2795d037016', 'd05bf44f0ebfab46b642ffcbab2d26de', 'e375af9a72dd4b46638d19558eea07f5'],
+      'omoda-c7': ['0fa34da863c7dbed3eb9484ffb36c73d', 'ef2c9fb56727d1a65cb1439dda490d7b', '91233a55b8a0cba8e413e25b52e98d63', '87728b35536adda5f36b443d0ff4d33c', '8f34d7c840859c732cddd0bd3ed296da', 'a85e7310731a20831d5472a61437b00d', 'b469e47d85f1277bc5ec4edd66a9f0c0', 'c1d092486a255c501b7d7012e615ac9c', '0e636975e4c0aff5799a926f6db834b9', 'fcc0693c1d0a828f5a325fb9f2b6f8ff', 'a908136d537e8b6256262123554d33f7', 'f220faa85481db773fcf95e121ad83c4', '3954b885134e5d697da363a3b39b2c8a', 'e7684081c9feda18cb4d30ee4a927e79', 'be3673ecfe17443a685a1d18076283ff'],
+      'omoda-c5': ['f4dfc6fed467e55e8ba8ce2c424f7a19', '61caf215105b29be3f016459617ef5ea', 'f1bb0b491ba6b80237b6b5b2e08cc617', 'e4562be8d48772c0cb3f558d114e2881', '6e5d5b89d83244fa1d26ce42273462b5', 'cf2feb2c625f23515e2725832a2036ed', 'a04533d2b7496569fb0bad13561b05db', '9f64f6e1e75c04fde05fb5374169c38b', '70829d0567a4c8d48f17c490d3f739bb', '6d31fcb47f97d043a025738efdaa401a', 'def80e83d1320db8934c51890b2e8255', '3081f2f97d15d10ca4d277252cf94eac', '8842f188f5271b4e174f0d5f14b65623', 'ee47510eb700ab2fd15e1dd193c467d3', '3a0b03c20ab4ca44d508df3695db2ef9', '7e5328cc4b710805ccc7186448f14e60'],
+      'tiggo-9': ['2b25604b509d65cd333aa56a6394ca57', '812c08660c80053cb25c441f201f8b14', 'b159744e83f44d7baf45b4884dadfe03', '1c028fd8a8c0067ac8cb3dfc3babc61d', '724e82959e4063de35bb2e6d51041199', '35212ffe06df1d9f79a2041b5624961e', '2090b60fca5e9ed93e58b7053efc6651', '18aedea00019f17a2f3e785a0db43685', '4e4c52439830d669eac2c341580d3a20', '6700f7a78d5545ef7314b3e9304bc0a8', '0f82eae99e94bade84167216d00c202c', 'd517be3bd1a5509f684fc48dca6ae66e'],
+      'tiggo-9-phev': ['76e40df01d867b289c5a5c55ec9be4a7', 'b1982a05db29c5076680fb484a89f0d5', '4e36d3d7ba2f448d180fba933a87b091', '02c951fe6f21c55264a312dc50b28aa1', 'c507996ba3cb25a5f6443f4f2c27985b', 'd3e7b483fce8bc5dcb3d841e8df8d2c1', '8a9a59abbd57486a51b1895596785600', 'b4d72cbf8c265f1150ddaddb508241c4', '101eef36539bd7f40c20e0c3d4779abb', '472d8434d2f26097dfd91293a66c2064', 'b80a1bbd5fff5c4e855afd38cceaadb8', 'aff5a725a7d5d1fd3bdc450109da2f4e', '87f52c8874c73098b92f1e80205d8726', '6a2755fc03f70dd0efa3be426f40766e', 'ea184f4dc0aa7f65a34fc7c37611e290'],
+      'tiggo-7-phev': ['5de44c1bd76cf4dfb0ef2124bec5897f', '219242467f246b3f587fed533338460e', '7252edfab880166e4aa5a603313f4886', '061fae009b44b5c1df52e1bc72708527', '95f65a66041b3bc395b22cd90a56eca3', '9a7c6684c9b1e01f2b3cae6991a8328d', 'b26c46307edfd845b687000798864e14', 'd49bc8faca24b13f65637a2c8df15cb6', '2b49ffb931b28c47e1cbe8fd5b2a6292', 'c19b8c2b9aa4bf408b030af58ba11da4', 'f68f4cd839b30c4fd50695a4f459456d'],
+      'tiggo-8-apex': ['dce6ce9e0e531ca3b0ef73df8d1672a5', '5e2f34032648bc557afbb8cd02ae20c6', '05e1f058540689e7e6a0f462161b5adc', '662b5040cb6cfa316d171c56ecfc3596', '85c3b67ba07188d8e6209bf9492394fb', '9a8b8025d21115566fa63211a8d7e020', '22ce3b35d381108e0ec1ef23bde5933e', '79de4cbe2da65aa30e65ee3637355d51', '975182c08ac5e5be44cd949529cee7c9', '845fc3b78f762d349f152a9b12ba6a61', 'a63cce289d0503579c5f5450be0c463f', '7a96879b04f8fc93b58c0b108076860c', '89046ab681b9c203f396c52cb92a0263'],
+      'tiggo-4-cross-hev': ['bcf208b7c23c8b40decc6e226b204227', '8b455be95f73708a8b7fdba031a34d0a', '273c69810acecc3b70c65bf8966c5e6a', 'dea7de5954acadfc93b64bd7ed3b4b3a', '03acd10988f1529d512747ba9b61f81b', 'aa02a4aa01fa00657ec5fe3da1a2cadf', 'fdfd09664b7ab3320b18a6e61dce8c81', '0cdf963b70d786c815fac5e7459c3b77', '4dfde4e6074cdec36f96673f9c14d33f', '8571c2227f4edb3c3e936e0c26b9106b', '0a8ad6c5e70cb2c8149c7af68775333b', 'a700ea513877254578888ff23917f009', 'ae1fb0cadfeb584597ff8d24b9eee3db', '34d1d092fc03aaf6c55cc2e50eca3739', '2bb61231aa03dcdcfa069cfb408865b1', 'd60897bdc2dd944362783043938e88b4', '0ed7fa66f563876861aea3f41ac5cdcf', '7a1e7a8af2a1af239d81d891a6ecd2c7'],
+      'tiggo-7': ['1b65de94420f79308028b6411c60bf8c', '688990c6ac74faaa636afccc63f266a8', '7f35038917b909487f1f065b4ae594fa', '0a9143a07a79b01d94658d0c0539b8b8', 'b1c469f3f211b3ad80b97f67429549ca', '040fe61d291f2129d1d97a30f2af7b84', '25c8ef106c11207817b01af3cfbacb20', 'ed7d6839130a231639c99f7e3effd2aa', '22894cd3f88ecb111912d064befd000a', '0baee64b0df7b2bd922447b8c2086600', '96a79882499e0ca24ff7be85bba5aa46', 'cd00c8f283e31bea8acc315847308a8f', 'e47e3c2c5b1fc9e6e82c5a5e6cc77c32', 'af376c6cfc7c1dce00a41e2461a099eb'],
+      'tiggo-4-cross': ['ff7f07134b76b98b447c6466eae0a4ba', 'acac3e1e3597ec596cae903e2dfa77b1', '9f54781612e12afbfea48a87e9dd269b', '3c4b2694511009b1848d99085e4aa59a', '96952a0076362cea28bf182b23440b8a', '71242e1dc83d6a36655c3f0e3eb48f56', '64da72a03cef3a621a6b6af692e9c432', '4c4a5501be720f790e7154544fa15fbd', '74312a688cbd22859c3f6029bebf1b6a', '37707933f0f67fe5f374503b7102e6c1', '48b7bd7c2769d5fdc7510b1b2bb0effc', 'c1cf19c670052b8c4579f85004a13a72', 'd6af2d9ca0ef0da206f7b514bbb2c5aa', 'a8b6b3c7380f2cd7d312c78518a3cf10', 'f4e20526c0c00cda0ad47b7b85bb6280', '6ff1f2ea80d44217c75f40f8eab3997e', 'ecc9cfa7dc57d6e660dcb019915a50b0', '290d5d11709bb848ddfbb6e9c7b429a6', 'e0499e3e76fff58770a68274e44aabf0', '4d9ff2cc590ffdfc68a294a7de006b98'],
+      'chery-q': ['d0d7d361111648f68ab1a6a81130333e', 'cff1c99211c10f2d1afd1aa21843c4f4', 'c3869806efffaa910ce3bdb799f2ddf4', '26cb4935c501425183ff1b6bb6b2490c', '0320221f70c0ed616e938f722f6b18e5', '2e83da8b6006be688027c953e9c896dd', 'd35830e7b73ea69c3eebb348bf4e01ac', '4bafb1a9ffcbe0aad9e0783a0f1e1c2e', '432c4f820080886d154e83600b0bbe40', '09f722e8682a86ea44d4e52624407eab', 'e495a86170659cdbdc2bdb42c6b9e2b5', 'fa5dc0562443f03a790e39c678502db4', '8308a5b894f9877d8b00265116f721e3', 'b87fbc23bef7ff0636c0ba2b67443a83', '4e65ab2beadb4deed421d9ab0fd2529a', '56031995a83e43c36cb78442cdc28913', '1b69823e7f5258fddd27e1be38328997'],
+    };
+    const mkNew = (id, name, tag, price, variants, specs, features, page) => ({
+      id: id,
+      dept: 'new',
+      tag: tag,
+      name: name,
+      price: price,
+      photos: (PHOTOS[id] || []).map((p) => R + p),
+      variants: variants.map((v) => ({ name: v[0], price: v[1], note: v[2] || '' })),
+      specs: specs.map((s) => ({ label: s[0], value: s[1] })),
+      features: features,
+      description: '',
+      link: page ? CH + page : '',
+    });
+    const cheryCars = [
+      mkNew('chery-q', 'Chery Q', 'New · Electric', 'From R 349 900',
+        [['Comfort', 'R 349 900', '16-inch steel wheels, 12.8-inch screen, cruise control'], ['Elite', 'R 389 900', '17-inch alloys, 15.6-inch screen, adaptive cruise control']],
+        [['Powertrain', 'Electric, rear-wheel drive'], ['Range', '310 km (WLTP)'], ['Torque', '115 Nm'], ['DC fast charging', '30% to 80% in 16.5 minutes or less'], ['Cargo space', '375 to 1 450 L, plus 70 L front trunk'], ['Airbags', 'Six']],
+        ['ADAS', 'Power tailgate', '70 L front trunk', 'IP68 dust and water resistant battery pack'], 'chery-q'),
+      mkNew('tiggo-4-cross', 'Chery Tiggo 4 Cross', 'New · Best seller · SUV', 'From R 279 900',
+        [['LiT MT', 'R 279 900', 'Manual, 16-inch alloys, rear-view camera, keyless entry'], ['LiT CVT', 'R 309 900', 'CVT, 6 speakers, front parking sensor'], ['ME 1.5T DCT', 'R 359 900', '17-inch alloys, dual-zone aircon, 3 drive modes'], ['ELITE 1.5T 6DCT', 'R 449 900', '18-inch alloys, heated front seats, 360° camera, 8 ADAS']],
+        [['Body', 'SUV'], ['Engine', '1.5T on ME and Elite'], ['Transmission', 'Manual, CVT or DCT, depending on variant']],
+        ['Push-button start', 'Keyless entry', 'Rear-view camera', 'Side curtain airbag (ME and up)'], 'tiggo-cross'),
+      mkNew('tiggo-4-cross-hev', 'Chery Tiggo 4 Cross HEV', 'New · Hybrid SUV', 'From R 439 900',
+        [['Comfort HEV', 'R 439 900', '17-inch alloys, panoramic sunroof, dual-zone aircon'], ['Elite HEV', 'R 469 900', 'Heated front seats, 11 ADAS, 8-speaker Sony sound']],
+        [['Powertrain', 'Hybrid, 1.5 litre petrol'], ['Power', '150 kW combined'], ['Torque', '310 Nm combined'], ['Transmission', 'DHT'], ['Fuel consumption', '5.4 L/100 km'], ['Range', '1 000 km'], ['Seats', '5'], ['Airbags', 'Seven']],
+        ['360° panoramic camera', '10.25-inch touchscreen', 'Wireless Apple CarPlay and Android Auto', 'Smart voice assistant', 'Keyless entry'], 'tiggo-cross-hev'),
+      mkNew('tiggo-7', 'Chery Tiggo 7', 'New · Dark Edition · Medium SUV', 'From R 415 900',
+        [['Distinction Dark Edition 1.5T 6DCT', 'R 415 900', '18-inch alloys, rear-view camera, rear parking sensor'], ['Prime 1.5T DCT', 'R 429 900', 'Dual-zone aircon, roof rails, heated mirrors'], ['Executive 1.5T DCT', 'R 457 900', '540° camera, power-folding mirrors, heated front seats'], ['Prestige 1.6T DCT', 'R 499 900', '19-inch alloys, blind spot detection, 50 W wireless charging'], ['Legacy 1.6T DCT', 'R 549 900', 'Adaptive cruise, panoramic sunroof, power tailgate, Sony sound']],
+        [['Seats', '5'], ['1.6T engine', '145 kW, 290 Nm'], ['Fuel consumption', '7.2 L/100 km'], ['Transmission', 'Dual-clutch (DCT)']],
+        ['Up to 19-inch alloy wheels', 'Up to 540° camera view', 'Adaptive cruise control (Legacy)', 'Panoramic sunroof (Legacy)', '8-speaker Sony sound (Legacy)'], 'tiggo-7'),
+      mkNew('tiggo-7-phev', 'Chery Tiggo 7 PHEV', 'New · Plug-in hybrid · Medium SUV', 'From R 619 900',
+        [['PHEV Plus', 'R 619 900', '9 ADAS, leather upholstery, wireless charger'], ['PHEV Ultra', 'R 679 900', '18 ADAS, ventilated and heated front seats, power tailgate, 8 Sony speakers']],
+        [['Powertrain', '1.5 litre turbo petrol with dual motor'], ['Power', '265 kW combined'], ['Torque', '530 Nm combined'], ['Transmission', 'DHT'], ['Fuel consumption', '4.9 L/100 km'], ['DC fast charging', '30% to 80% in 19 minutes'], ['Seats', '5'], ['Airbags', 'Eight']],
+        ['24.6-inch curved double screen', '540° panoramic camera', '1.1 m² panoramic sunroof', '50 W wireless charging', 'Smart voice assistant'], 'tiggo-7-phev'),
+      mkNew('tiggo-8-pro-ls', 'Chery Tiggo 8 PRO LS 1.6T GDI 7DCT', 'New · Large SUV', 'R 499 900',
+        [['PRO LS 1.6T GDI 7DCT', 'R 499 900', '18-inch wheels, 540° camera, cruise control']],
+        [['Engine', '1.6 litre turbo (GDI)'], ['Power', '137 kW'], ['Torque', '275 Nm'], ['Transmission', '7-speed DCT'], ['Fuel consumption', '7.2 L/100 km'], ['Seats', '7']],
+        ['Automatic emergency braking', 'Electric driver seat with memory', 'Dual-zone climate control', 'Dual 12.3-inch screens', '8 speakers', '50 W fast charging'], 'tiggo-8-pro-ls'),
+      mkNew('tiggo-8-apex', 'Chery Tiggo 8 Apex 1.6T', 'New · Large SUV', 'R 569 900',
+        [['Apex 1.6T Apex I', 'R 569 900', '19-inch wheels, 540° camera, driver memory seat']],
+        [['Engine', '1.6 litre turbo'], ['Power', '137 kW'], ['Torque', '275 Nm'], ['Transmission', '7-speed dual-clutch'], ['Fuel consumption', '7.7 L/100 km (WLTP)'], ['Seats', '7'], ['Luggage space', '494 L']],
+        ['Heated and ventilated front seats', 'Panoramic sunroof', 'Dual 10.25-inch screens', '8 speakers', '50 W wireless phone charger'], 'tiggo-8-apex'),
+      mkNew('tiggo-8-pro-max', 'Chery Tiggo 8 PRO MAX', 'New · Large SUV', 'From R 669 900',
+        [['Executive 7DCT 2.0TGDI', 'R 669 900', '19-inch alloys, 360° camera, heated and ventilated front seats'], ['Executive 7DCT 2.0TGDI AWD', 'R 729 900', 'All-wheel drive, 10 speakers, extra drive modes (snow, mud, off-road)']],
+        [['Engine', '2.0 litre turbo'], ['Power', '187 kW'], ['Torque', '390 Nm'], ['Transmission', '7-speed DCT'], ['Fuel consumption', '8.7 L/100 km'], ['Seats', '7']],
+        ['Nine airbags', '15 ADAS', 'Panoramic sunroof', '50 W wireless charging', 'ZF intelligent all-wheel drive (AWD variant)'], 'tiggo-8-pro-max'),
+      mkNew('tiggo-8-phev', 'Chery Tiggo 8 PHEV Apex', 'New · Plug-in hybrid · Large SUV', 'R 729 900',
+        [['PHEV Apex', 'R 729 900', '19-inch wheels, ventilated and heated front seats, power tailgate']],
+        [['Powertrain', 'Plug-in hybrid (Super Hybrid)'], ['Power', '255 kW'], ['Torque', '525 Nm'], ['Transmission', 'DHT'], ['Fuel consumption', '5.2 L/100 km'], ['Combined range', '1 200 km'], ['DC fast charging', '30% to 80% in 19 minutes'], ['Seats', '7'], ['Airbags', 'Ten']],
+        ['15 ADAS', '12-speaker Sony audio', '540° camera', 'Panoramic sunroof', 'Wireless Apple CarPlay and Android Auto'], 'tiggo-8-phev'),
+      mkNew('tiggo-9', 'Chery Tiggo 9', 'New · Large SUV', 'From R 689 900',
+        [['Pinnacle 2.0T', 'R 689 900', '19-inch alloys, 15.6-inch screen, 8-speaker Sony sound'], ['Vanguard AWD 2.0T', 'R 779 900', 'All-wheel drive, 20-inch alloys, massage seats, side radar']],
+        [['Engine', '2.0 litre turbo'], ['Power', '187 kW'], ['Torque', '390 Nm'], ['Transmission', '8-speed automatic'], ['Fuel consumption', '8.3 L/100 km'], ['Seats', '7'], ['Luggage space', '448 L, up to 2 065 L with seats folded'], ['Airbags', 'Ten']],
+        ['10.25-inch instrument cluster', '15.6-inch HD screen', 'Heated and ventilated front seats', '6-way power driver seat'], 'tiggo-9'),
+      mkNew('tiggo-9-phev', 'Chery Tiggo 9 PHEV', 'New · Plug-in hybrid · Large SUV', 'From R 839 900',
+        [['PHEV Pinnacle', 'R 839 900', 'Side radar, massage seats, 14-speaker Sony sound'], ['PHEV Vanguard AWD', 'R 989 900', 'Massage seats, 14-speaker Sony sound, automatic parking assist']],
+        [['Powertrain', '1.5T dedicated hybrid engine, plug-in hybrid'], ['Power', '455 kW combined'], ['Torque', '920 Nm combined'], ['Fuel consumption', '6.2 L/100 km'], ['Total range', '1 400 km'], ['Drivetrain', 'All-wheel drive'], ['Seats', '7'], ['Luggage space', '448 L, up to 2 065 L with seats folded'], ['Airbags', 'Ten']],
+        ['15.6-inch HD screen', '14-speaker Sony sound', 'Automatic Parking Assist', 'Heated and ventilated front seats'], 'tiggo-9-phev'),
+    ];
+    // Omoda range. Prices and specs come from 2025 motoring reports, not omoda.co.za. Confirm before relying on them.
+    const omodaNote = 'Price from omoda.co.za on 28 November 2026. Confirm the current price with Lerato.';
+    const omodaCars = [
+      mkNew('omoda-c5', 'Omoda C5', 'New · Omoda · SUV', 'From R 339 900',
+        [['1.5T 230T Street+', 'R 339 900', 'Entry model'], ['1.5T 230T Style X', 'R 374 900', ''], ['1.5T 230T Luxury X', 'R 425 900', ''], ['1.5T 230T Elegance X', 'R 465 900', ''], ['1.5T SHS HEV (hybrid)', 'R 479 900', 'Petrol-electric hybrid']],
+        [['Engine (Street+)', '1.5 litre turbo petrol'], ['Power (Street+)', '115 kW'], ['Torque (Street+)', '230 Nm'], ['Transmission (Street+)', 'Automatic, front-wheel drive'], ['Fuel consumption (Street+)', '6.9 L/100 km combined']],
+        ['10.25-inch digital instrument cluster', '10.25-inch infotainment screen', 'Reversing camera', 'Cruise control', 'Automatic LED headlights', 'Four airbags (Street+)'], ''),
+      mkNew('omoda-c7', 'Omoda C7', 'New · Omoda · SUV', 'From R 539 900',
+        [['1.6T Luxury 7DCT', 'R 539 900', '19-inch alloys, panoramic sunroof, powered tailgate, leather, 15.6-inch screen'], ['1.6T Elegance 7DCT', 'R 589 900', '540° camera, wireless charging, 8 speakers, heated and ventilated front seats']],
+        [['1.6T engine', '1.6 litre turbo petrol, 145 kW, 290 Nm'], ['1.6T transmission', '7-speed dual-clutch'], ['1.6T fuel consumption', '7.5 L/100 km']],
+        ['Adaptive cruise control', 'ADAS', 'Front and rear parking sensors', 'Tyre-pressure monitoring', 'Six airbags (Luxury)'], ''),
+      mkNew('omoda-c7-phev', 'Omoda C7 1.5T SHS PHEV DHT', 'New · Omoda · Plug-in hybrid · SUV', 'R 689 900',
+        [['1.5T SHS PHEV DHT', 'R 689 900', '20-inch rims, 12-speaker audio, active noise control, passenger massage seat']],
+        [['Powertrain', '1.5 litre turbo petrol plus electric motor, plug-in hybrid'], ['System power', '255 kW'], ['System torque', '525 Nm'], ['Transmission', 'DHT'], ['Drive', 'Front-wheel drive'], ['Fuel consumption', '5.0 L/100 km'], ['Electric range', '105 km (18.4 kWh battery)'], ['Total range', 'About 1 200 km']],
+        ['20-inch rims (no spare wheel)', '12-speaker audio', 'Active noise control', 'Electrochromatic rear-view mirror', 'Front-passenger massage function'], ''),
+      mkNew('omoda-c9', 'Omoda C9 2.0T', 'New · Omoda · Large SUV', 'From R 785 900',
+        [['2.0T Inspire 2WD', 'R 785 900', 'Two-wheel drive'], ['2.0T 400T Explore AWD', 'R 885 900', 'All-wheel drive. Nappa leather, panoramic sunroof, heated and ventilated seats, 20-inch alloys']],
+        [['Engine', '2.0 litre turbo petrol (2.0 TGDI)'], ['Power', '192 kW'], ['Torque', '400 Nm'], ['Transmission', '8-speed automatic'], ['Fuel consumption', '8.2 L/100 km'], ['Drive', 'All-wheel drive (Explore)'], ['Warranty', '7 years / 200 000 km'], ['Service plan', '7 years / 100 000 km'], ['Engine warranty', '10 years / 1 million km']],
+        ['Snow, mud, sand and off-road drive modes', 'Underbody protection', 'Continuous damping control', 'Nappa leather', '12-speaker audio with headrest speakers', '20-inch alloys', 'Panoramic sunroof', 'Heated and ventilated seats', 'Two 12.3-inch screens', 'Heads-up display', 'ADAS driver assistance'], ''),
+      mkNew('omoda-c9-phev', 'Omoda C9 1.5T SHS PHEV AWD', 'New · Omoda · Plug-in hybrid · Large SUV', 'R 999 900',
+        [['1.5T PHEV Explore AWD', 'R 999 900', 'Nappa leather, panoramic sunroof, 12-speaker Sony audio, 540-degree camera, seven airbags']],
+        [['Powertrain', '1.5 litre turbo petrol plus electric motors, plug-in hybrid'], ['System power', '440 kW'], ['System torque', '915 Nm'], ['Drive', 'All-wheel drive'], ['Battery', '34.5 kWh'], ['Electric range', 'About 150 km'], ['Total range', 'Over 1 100 km'], ['Fuel consumption', '1.4 L/100 km (hybrid use) to 6.9 L/100 km (petrol)'], ['Boot', '660 litres'], ['Warranty', '7 years / 200 000 km'], ['Battery warranty', '10 years / unlimited km'], ['Service plan', '7 years / 100 000 km']],
+        ['Panoramic sunroof', '20-inch alloys', 'Nappa leather', 'Heated and ventilated front seats', 'Heated steering wheel', 'Dual-zone climate control', '12-speaker Sony audio', 'Two 12.3-inch screens', 'Wireless Apple CarPlay and Android Auto', '50W wireless charging', 'Electric tailgate', '540-degree camera', 'Seven airbags'], ''),
+    ].map((c) => Object.assign(c, { monthly: omodaNote }));
+    // Placeholder for new cars: replace each [BRACKETED] value with the real details.
+    const newBlank = {
+      id: 'new-1',
+      dept: 'new',
+      tag: 'New',
+      name: '[YEAR MAKE MODEL VARIANT]',
+      price: '[PRICE]',
+      photos: [],
+      specs: [
+        { label: 'Year', value: '[YEAR]' },
+        { label: 'Mileage', value: '[0 KM]' },
+        { label: 'Transmission', value: '[MANUAL / AUTO]' },
+        { label: 'Fuel', value: '[PETROL / DIESEL / HYBRID / EV]' },
+        { label: 'Colour', value: '[COLOUR]' },
+      ],
+      features: ['[FEATURE]'],
+      description: '[DESCRIPTION]',
+    };
+    const thumbStyle = (active) => 'flex: none; width: 76px; height: 58px; padding: 0; border-radius: 6px; overflow: hidden; cursor: pointer; background: #16161A; border: 2px solid ' + (active ? '#D91E26' : '#2A2A31');
+    const jaecooNote = 'Price from a 2025 or 2026 motoring report. Confirm the current price with Lerato.';
+    const jaecooCars = [
+      mkNew('jaecoo-j5', 'Jaecoo J5 1.5T', 'New · Jaecoo · Compact SUV', 'From R 339 900',
+        [['Core', 'R 339 900', 'Entry model (price from jaecoo.co.za)'], ['Vortex', 'R 379 900', '17-inch alloys, 13.2-inch touchscreen, reverse camera, rear parking sensors'], ['Glacier', 'R 439 900', 'Panoramic sunroof, leather, powered driver seat, LED headlamps'], ['Inferno', 'R 479 900', '18-inch alloys, powered tailgate, ventilated seats, 540-degree camera']],
+        [['Engine', '1.5 litre turbo petrol'], ['Power', '115 kW'], ['Torque', '230 Nm'], ['Transmission', 'CVT, front-wheel drive'], ['Fuel consumption', '7.5 L/100 km'], ['Warranty', '5 years / 150 000 km'], ['Engine warranty', '10 years / 1 million km (first owner)'], ['Service plan', '5 years / 75 000 km']],
+        ['13.2-inch touchscreen', 'Wireless Apple CarPlay and Android Auto', '8-inch digital cluster', 'Cruise control', 'Automatic headlamps'], ''),
+      mkNew('jaecoo-j5-hev', 'Jaecoo J5 1.5T SHS HEV', 'New · Jaecoo · Hybrid · Compact SUV', 'R 459 900',
+        [['1.5T SHS HEV', 'R 459 900', '18-inch alloys, panoramic moonroof, leather, 13.2-inch touchscreen']],
+        [['Powertrain', '1.5 litre turbo petrol plus electric motor, self-charging hybrid'], ['Power', '165 kW'], ['Torque', '295 Nm'], ['Drive', 'Front-wheel drive'], ['Fuel consumption', '5.3 L/100 km'], ['Range', 'Up to 980 km'], ['Warranty', '5 years / 150 000 km'], ['Engine warranty', '10 years / 1 million km (first owner)'], ['Service plan', '5 years / 75 000 km']],
+        ['18-inch alloys', 'Panoramic moonroof', 'Leather seats', '6-way power driver seat', 'Dual-zone climate control', '13.2-inch touchscreen', '50W wireless charging', 'Adaptive cruise control', 'Six airbags'], ''),
+      mkNew('jaecoo-j5-bev', 'Jaecoo J5 BEV', 'New · Jaecoo · Electric · Compact SUV', 'R 549 900',
+        [['J5 BEV', 'R 549 900', 'Pre-order incentive reported at launch. Confirm if it still applies.']],
+        [['Motor', 'Single front electric motor'], ['Power', '155 kW'], ['Torque', '288 Nm'], ['Battery', '58.9 kWh'], ['Range', '402 km (WLTP)'], ['AC charging', '11 kW'], ['DC fast charging', '80 to 130 kW']],
+        ['18-inch alloys', 'Panoramic moonroof', 'Powered tailgate', 'Ventilated front seats', '13.2-inch touchscreen', '540-degree camera', 'Vehicle-to-load', 'Six airbags', 'ADAS'], ''),
+      mkNew('jaecoo-j7', 'Jaecoo J7 1.6T', 'New · Jaecoo · SUV', 'From R 519 900',
+        [['Vortex', 'R 519 900', ''], ['Glacier', 'R 579 900', ''], ['Inferno AWD', 'R 679 900', 'All-wheel drive']],
+        [['Engine', '1.6 litre turbo petrol'], ['Power', '145 kW'], ['Torque', '290 Nm'], ['Transmission', '7-speed dual-clutch'], ['Fuel consumption', '7.0 L/100 km (AWD 7.8)'], ['Warranty', '5 years / 150 000 km'], ['Engine warranty', '10 years / 1 million km (first owner)'], ['Service plan', '5 years / 70 000 km']],
+        ['Front-wheel drive or AWD (Inferno)'], ''),
+      mkNew('jaecoo-j7-shs', 'Jaecoo J7 1.5T SHS PHEV', 'New · Jaecoo · Plug-in hybrid · SUV', 'R 689 900',
+        [['J7 SHS', 'R 689 900', '']],
+        [['Powertrain', '1.5 litre turbo petrol plus electric motor, plug-in hybrid'], ['System power', '255 kW'], ['System torque', '525 Nm'], ['Battery', '18.3 kWh'], ['Electric range', '90 km (WLTP)'], ['Fuel consumption', '4.7 L/100 km'], ['Warranty', '7 years / 200 000 km'], ['Battery warranty', '10 years / unlimited km (first owner)'], ['Service plan', '5 years / 75 000 km']],
+        ['Plug-in hybrid'], ''),
+    ].map((c) => Object.assign(c, { monthly: jaecooNote }));
+    const jetourNote = 'Price from a motoring report (early 2026). Confirm the current price with Lerato.';
+    const jetourNewCars = [
+      mkNew('jetour-new-dashing', 'Jetour Dashing 1.5T', 'New · Jetour · Five-seater SUV', 'From R 439 900',
+        [['Momentum', 'R 439 900', 'Entry model'], ['Deluxe', 'R 469 900', 'Panoramic sunroof, ambient lighting, 360-degree camera, side-curtain airbags']],
+        [['Engine', '1.5 litre turbo petrol'], ['Power', '115 kW'], ['Torque', '230 Nm'], ['Transmission', '6-speed dual-clutch'], ['Seats', '5']],
+        ['Split LED headlights', 'Remote engine start', 'Voice control', 'Hill-hold and descent control', 'Tyre-pressure monitoring', 'ISOFIX mounts', 'Four airbags'], ''),
+      mkNew('jetour-new-x70', 'Jetour X70 Plus 1.5T', 'New · Jetour · Seven-seater SUV', 'From R 454 900',
+        [['Momentum', 'R 454 900', '19-inch alloys, 360-degree camera, 10.25-inch screen, electric tailgate'], ['Deluxe', 'R 484 900', 'Extra airbags, panoramic sunroof, rain-sensing wipers, upgraded sound system']],
+        [['Engine', '1.5 litre turbo petrol'], ['Transmission', '6-speed dual-clutch'], ['Seats', '7']],
+        ['Keyless entry', 'Rear parking sensors', 'Wireless phone charging', 'Automatic LED headlights', '6-way powered driver seat'], ''),
+      mkNew('jetour-new-t1', 'Jetour T1', 'New · Jetour · SUV', 'From R 514 900',
+        [['Edge 1.5T 2WD', 'R 514 900', ''], ['Aspire 1.5T 2WD', 'R 544 900', ''], ['Xplora 2.0T 4WD', 'R 594 900', 'XWD four-wheel drive, eight drive modes'], ['Odyssey 2.0T 4WD', 'R 634 900', 'XWD four-wheel drive, eight drive modes']],
+        [['1.5T power', '125 kW'], ['2.0T power', '180 kW'], ['Transmission', '7-speed dual-clutch']],
+        ['Panoramic cameras', 'Rear parking sensors', 'Tyre-pressure monitoring', 'Full LED lighting', 'Roof rails', 'Privacy glass'], ''),
+      mkNew('jetour-new-t2', 'Jetour T2', 'New · Jetour · Off-road SUV', 'From R 569 900',
+        [['Aspire 1.5T 2WD', 'R 569 900', ''], ['Xplora 2.0T 4WD', 'R 639 900', ''], ['Odyssey 2.0T 4WD', 'R 679 900', '']],
+        [['Engines', '1.5 litre or 2.0 litre turbo petrol'], ['Drive', '2WD (Aspire) or 4WD (Xplora, Odyssey)']],
+        ['Panoramic cameras', 'Tyre-pressure monitoring', 'Rear parking sensors', 'LED lighting', 'Roof rails', 'Privacy glass', 'Illuminated door sills'], ''),
+      mkNew('jetour-new-t1-idm', 'Jetour T1 i-DM PHEV', 'New · Jetour · Plug-in hybrid · SUV', 'R 689 900',
+        [['T1 i-DM', 'R 689 900', '19-inch wheels, AC wallbox charger included']],
+        [['Powertrain', '1.5 litre turbo petrol plus electric motor, plug-in hybrid'], ['System output', '250 kW / 530 Nm'], ['Battery', '18.4 kWh'], ['Electric range', 'Up to 100 km'], ['Total range', '1 200 km'], ['Drive', 'Front-wheel drive'], ['Warranty', '7 years / 200 000 km'], ['Battery warranty', '8 years / 160 000 km'], ['Service plan', '7 years / 75 000 km']],
+        ['AC wallbox charger (R 15 000 value)', '19-inch wheels'], ''),
+      mkNew('jetour-new-t2-idm', 'Jetour T2 i-DM PHEV', 'New · Jetour · Plug-in hybrid · SUV', 'R 779 900',
+        [['T2 i-DM', 'R 779 900', '20-inch wheels, AC wallbox charger included']],
+        [['Powertrain', '1.5 litre turbo petrol plus two electric motors, plug-in hybrid'], ['System output', '265 kW / 610 Nm'], ['Electric range', 'About 90 km'], ['Total range', '1 200 km'], ['Drive', 'Front-wheel drive'], ['Warranty', '7 years / 200 000 km'], ['Battery warranty', '8 years / 160 000 km'], ['Service plan', '7 years / 75 000 km']],
+        ['AC wallbox charger (R 15 000 value)', '20-inch wheels'], ''),
+    ].map((c) => Object.assign(c, { monthly: jetourNote }));
+    const tataNote = 'Price from a motoring report. Confirm the current price and variants with Lerato.';
+    const tataCars = [
+      mkNew('tata-tiago', 'Tata Tiago 1.2', 'New · Tata · Hatchback', 'From R 189 900',
+        [],
+        [['Engine', '1.2 litre Revotron petrol'], ['Power', '63 kW'], ['Torque', '113 Nm'], ['Transmission', '5-speed manual or AMT']],
+        ['7-inch or 10.25-inch touchscreen', 'HD reverse camera', 'Digital instrument cluster', 'Cooled glove box', 'Dual airbags'], ''),
+      mkNew('tata-punch', 'Tata Punch 1.2', 'New · Tata · Compact crossover', 'From R 224 900',
+        [],
+        [['Engine', '1.2 litre Revotron petrol'], ['Power', '65 kW'], ['Torque', '115 Nm']],
+        ['Five derivatives', 'Drive modes', 'Cruise control', '7-inch or 10.5-inch display', '90-degree opening doors', 'Stability control', 'Dual airbags'], ''),
+      mkNew('tata-osprey', 'Tata Osprey 1.2T', 'New · Tata · Crossover', 'From R 249 900',
+        [['1.2T Smart+ 5MT', 'R 249 900', '6 airbags, 7-inch touchscreen, LED headlamps, rear parking sensors'], ['1.2T Smart+ 7DCT', 'R 279 900', 'Seven-speed dual-clutch'], ['1.2T Creative 7DCT', 'R 309 900', '10.25-inch touchscreen, 360-degree camera, alloy wheels, cruise control'], ['1.2T Creative+ PS 7DCT', 'R 329 900', 'Panoramic sunroof, wireless CarPlay and Android Auto, wireless charging, keyless entry']],
+        [['Engine', '1.2 litre turbo petrol, 3-cylinder'], ['Power', '88 kW'], ['Torque', '170 Nm'], ['Transmission', '5-speed manual or 7-speed dual-clutch'], ['Warranty', '5 years / 125 000 km'], ['Service plan', '3 years / 45 000 km']],
+        ['Six airbags', 'ABS with EBD', 'Stability control', 'Apple CarPlay and Android Auto', 'LED headlamps'], ''),
+      mkNew('tata-curvv', 'Tata Curvv 1.2T', 'New · Tata · Coupe-style crossover', 'From R 349 900',
+        [],
+        [['Engine', '1.2 litre Revotron turbo petrol'], ['Power', '88 kW'], ['Torque', '170 Nm'], ['Transmission', '6-speed manual or 7-speed automatic']],
+        ['7-inch or 10.25-inch touchscreen', 'Apple CarPlay and Android Auto', 'Digital instrument cluster', 'Mood lighting', 'Six airbags', 'Stability control'], ''),
+      mkNew('tata-harrier', 'Tata Harrier 2.0TD', 'New · Tata · Mid-size SUV', 'From R 549 900',
+        [],
+        [['Engine', '2.0 litre Kryotec turbo diesel'], ['Power', '125 kW'], ['Torque', '350 Nm']],
+        ['10.25-inch or 12.3-inch touchscreen', 'Wireless Apple CarPlay and Android Auto', 'Up to six airbags', 'Level 2 ADAS', 'Ventilated front seats', 'Gesture-controlled power tailgate', 'Terrain Response modes'], ''),
+    ].map((c) => Object.assign(c, { monthly: tataNote }));
+    const usedNote = 'Price from CARMAX stock listed on AutoTrader on 29 November 2026. Confirm the current price and availability with Lerato.';
+    const usedMore = [
+      { id: 'used-1', make: 'Ford', dept: 'used', tag: 'CARMAX pre-owned', name: '2019 Ford Ranger 2.0 Bi-Turbo Double Cab 4x4 Raptor', price: 'R 499 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2019' }, { label: 'Mileage', value: '129 213 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Diesel' }, { label: 'Body', value: 'Double-cab' }, { label: 'Drivetrain', value: '4x4' }, { label: 'Engine', value: '2.0 litre bi-turbo diesel' }, { label: 'Trim', value: 'Raptor' }], features: [], description: 'This 2019 Ford Ranger 2.0 Bi-Turbo Double Cab 4x4 Raptor is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 129 213 km on the clock. It has automatic transmission and runs on diesel.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-2', make: 'Chery', dept: 'used', tag: 'CARMAX pre-owned', name: '2025 Chery Tiggo 4 Pro 1.5 LiT Auto', price: 'R 249 900', monthly: usedNote, photos: ['e25dced683b3288fa1c82a7ea6edfbf2', 'f1cc03e76ca80b1396021cdc2464d683', '41e8a1d352c6e9ae61921d76cf2e5c9e', '9480bcc72a8e7258111c1a45aeb039c4', 'acf151ceafd8387ec936967872d3b72f', 'f0a44a05eb4d4a392034317e1611155f', '3e0e32c5c85dc999c9d6b25492a29bd9', '72cfc59cc2e5a0cef42cd13be39752e5', '293cbcb5683bea5e4367d4993b28ffd5', '23aed07e76dcb854fc30111927007206', '8e2c0ffb4bea138c3d8aa2adca94d5b5', '275397c815b0ac8ebc1757497e9ad7d5', 'bff8372e9acd116c2df0d2d85ad944f1', '9c0facd0fd8eeddfbc462a9d246fdb0d', '3588f55ad865b9f98c7f16c9b6322767', '9f54f96341ef53ba5c7ee26f21963b3a', '4f67f9b4e255af8e02ab6f7458807666', '3fec11f6f1460338a5b0d2153015111a', '78f76970b65eb0b7440d33471d8eb71a', '7d32f469f1b211d5f319e06457cca2d2'].map((x) => '/_blob/' + x), specs: [{ label: 'Year', value: '2025' }, { label: 'Mileage', value: '15 457 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Body', value: 'SUV' }, { label: 'Engine', value: '1.5 litre turbo petrol' }, { label: 'Colour', value: 'Silver' }], features: ['Touchscreen infotainment display', 'Rear-view camera', 'Rear parking sensors', 'Cruise control', 'Multifunction steering wheel', 'Push-button start', 'Air conditioning', 'Electric park brake with auto hold', 'Alloy wheels', 'Roof rails', 'Rear spoiler'], description: 'This 2025 Chery Tiggo 4 Pro 1.5 LiT Auto is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 15 457 km on the clock. Finished in silver with a cloth interior, it has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-3', make: 'BMW', dept: 'used', tag: 'CARMAX pre-owned', name: '2021 BMW X3 xDrive20d M Sport', price: 'R 439 900', monthly: usedNote, photos: ['54914dc2db8956a60c5db110d3f93c3a', '636a2163c097847ce67b9d0dc42873c2', '6e60e0389ae458f99d8a3b4e0f5f86aa', '2b6626825e7bcbc5bb6a930812d54bb6', 'fe52bba17fffbc82bfe833f90bb7a7a1', '8ea3020fe8eff854bcd2648240c8ce10', 'b7b29a27354bcb9f533fbb21dde385a7', 'bd63c9df0caaa6aeaf5dbb24b0cb9eed', 'bd949e71323e3db4ba063591166fb513', '7f614c2543c871f611cc33a02805ea2f', '7f23764d34f207e8b1e89eced54aa5b7', '60f6e62fe12380eafbddbf3102ee3d9f', '7e9327afd1a367031710bcd0e646bb72', '86d68a9e4e2741309cccf4c5e30bc39a', '233a96ca8ce7ce3a76206e7383075853', 'd8f31511e1cee92015f7d22ffe99bd86', '86ff43a4b3caf5bb883ebc5de32b9d60', '45bf2f98480e16ef6eaa61e4cccacf94'].map((x) => '/_blob/' + x), specs: [{ label: 'Year', value: '2021' }, { label: 'Mileage', value: '99 309 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Diesel' }, { label: 'Body', value: 'SUV' }, { label: 'Drivetrain', value: 'xDrive' }, { label: 'Engine', value: '2.0 litre turbo diesel' }, { label: 'Trim', value: 'M Sport' }, { label: 'Colour', value: 'White' }], features: ['M Sport leather steering wheel', 'Black leather seats', 'Glass sunroof', 'iDrive controller with navigation', 'Rear-view camera', 'Park Distance Control', 'Cruise control with speed limiter', 'Driving modes: Sport, Comfort, Eco Pro', 'LED headlights', 'M alloy wheels', 'Push-button start with auto start/stop'], description: 'This 2021 BMW X3 xDrive20d M Sport is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 99 309 km on the clock. Finished in white with black leather, it has automatic transmission and runs on diesel.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-4', make: 'Toyota', dept: 'used', tag: 'CARMAX pre-owned', name: '2022 Toyota Corolla Cross 1.8 XS', price: 'R 289 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2022' }, { label: 'Mileage', value: '51 562 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.8 litre petrol' }, { label: 'Trim', value: 'XS' }], features: [], description: 'This 2022 Toyota Corolla Cross 1.8 XS is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 51 562 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-5', make: 'Mazda', dept: 'used', tag: 'CARMAX pre-owned', name: '2021 Mazda CX-3 2.0 Dynamic Auto', price: 'R 239 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2021' }, { label: 'Mileage', value: '76 943 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '2.0 litre petrol' }, { label: 'Trim', value: 'Dynamic' }], features: [], description: 'This 2021 Mazda CX-3 2.0 Dynamic Auto is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 76 943 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-6', make: 'Hyundai', dept: 'used', tag: 'CARMAX pre-owned', name: '2021 Hyundai Venue 1.0T TGDI Motion', price: 'R 179 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2021' }, { label: 'Mileage', value: '66 270 km' }, { label: 'Transmission', value: 'Manual' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.0 litre turbo petrol' }, { label: 'Trim', value: 'Motion' }], features: [], description: 'This 2021 Hyundai Venue 1.0T TGDI Motion is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 66 270 km on the clock. It has manual transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-7', make: 'Nissan', dept: 'used', tag: 'CARMAX pre-owned', name: '2023 Nissan Magnite 1.0 Turbo Acenta Plus Auto', price: 'R 219 000', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2023' }, { label: 'Mileage', value: '70 321 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.0 litre turbo petrol' }, { label: 'Trim', value: 'Acenta Plus' }], features: [], description: 'This 2023 Nissan Magnite 1.0 Turbo Acenta Plus Auto is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 70 321 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-8', make: 'Mercedes-Benz', dept: 'used', tag: 'CARMAX pre-owned', name: '2016 Mercedes-Benz C-Class C180 Auto', price: 'R 209 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2016' }, { label: 'Mileage', value: '132 495 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Variant', value: 'C180' }], features: [], description: 'This 2016 Mercedes-Benz C-Class C180 Auto is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 132 495 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-9', make: 'Renault', dept: 'used', tag: 'CARMAX pre-owned', name: '2023 Renault Clio 1.0 Turbo Life', price: 'R 169 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2023' }, { label: 'Mileage', value: '67 000 km' }, { label: 'Transmission', value: 'Manual' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.0 litre turbo petrol' }, { label: 'Trim', value: 'Life' }], features: [], description: 'This 2023 Renault Clio 1.0 Turbo Life is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 67 000 km on the clock. It has manual transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-10', make: 'Toyota', dept: 'used', tag: 'CARMAX pre-owned', name: '2020 Toyota Land Cruiser Prado 3.0 DT VX', price: 'R 619 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2020' }, { label: 'Mileage', value: '194 301 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Diesel' }, { label: 'Engine', value: '3.0 litre diesel' }, { label: 'Trim', value: 'VX' }], features: [], description: 'This 2020 Toyota Land Cruiser Prado 3.0 DT VX is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 194 301 km on the clock. It has automatic transmission and runs on diesel.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-11', make: 'Renault', dept: 'used', tag: 'CARMAX pre-owned', name: '2022 Renault Kiger 1.0 Turbo Intens Auto', price: 'R 169 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2022' }, { label: 'Mileage', value: '53 862 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.0 litre turbo petrol' }, { label: 'Trim', value: 'Intens' }], features: [], description: 'This 2022 Renault Kiger 1.0 Turbo Intens Auto is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 53 862 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-12', make: 'Nissan', dept: 'used', tag: 'CARMAX pre-owned', name: '2021 Nissan X-Trail 1.6dCi 4x4 Tekna', price: 'R 285 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2021' }, { label: 'Mileage', value: '105 775 km' }, { label: 'Transmission', value: 'Manual' }, { label: 'Fuel', value: 'Diesel' }, { label: 'Drivetrain', value: '4x4' }, { label: 'Engine', value: '1.6 litre diesel' }, { label: 'Trim', value: 'Tekna' }], features: [], description: 'This 2021 Nissan X-Trail 1.6dCi 4x4 Tekna is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 105 775 km on the clock. It has manual transmission and runs on diesel.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-13', make: 'Audi', dept: 'used', tag: 'CARMAX pre-owned', name: '2021 Audi Q2 35 TFSI', price: 'R 279 900', monthly: usedNote, photos: ['b6fcebae823eb778f1a5ea04ce07afea', '5a8b8a09ee2541d4d677527736544e4b', '9a9798822054e7f05a77af4eb899abc1', '93aabe94e17777062fb3f2ec182203fa', '1736201c331da7bfce9336306fae7069', '78cf4829d1a6de9b31182d09f8113461', 'ca286341adac8803134aff2f338d5de1', 'a4a38102ba4f3309f6ba96778fa73819', '0462cf4c1c93a2f9e13a5a05c5c0ab22', 'bdd5e1e2aa51095259441e2f762d3c01', 'bb3121867f80a38bf0178063126aef94', 'edb8f701506fa08f0c97e3c41804482d', '216faba58e5871837b20e2d867571194', 'f179f4c9b8815b5baa441621c12a0ca1', '30378187a6d1b0491789edb7663acb8a', 'd6d881b4574ba2bea2544dbd95f5a384', '94f6c7cdf225f894b4921d1e60af94ac'].map((x) => '/_blob/' + x), specs: [{ label: 'Year', value: '2021' }, { label: 'Mileage', value: '74 746 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Body', value: 'SUV' }, { label: 'Variant', value: '35 TFSI' }, { label: 'Colour', value: 'Grey' }], features: ['MMI infotainment display', 'Front and rear parking sensors', 'Cruise control', 'Multifunction leather steering wheel', 'Cloth seats', 'Centre armrest', 'LED headlights', 'Alloy wheels', 'Air conditioning'], description: 'This 2021 Audi Q2 35 TFSI is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 74 746 km on the clock. Finished in grey with a cloth interior, it has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-14', make: 'Jaecoo', dept: 'used', tag: 'CARMAX pre-owned', name: '2025 Jaecoo J5 1.5T Glacier', price: 'R 329 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2025' }, { label: 'Mileage', value: '15 618 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.5 litre turbo petrol' }, { label: 'Trim', value: 'Glacier' }], features: [], description: 'This 2025 Jaecoo J5 1.5T Glacier is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 15 618 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-15', make: 'Ford', dept: 'used', tag: 'CARMAX pre-owned', name: '2016 Ford Fiesta 5-Door 1.0T Trend', price: 'R 139 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2016' }, { label: 'Mileage', value: '134 879 km' }, { label: 'Transmission', value: 'Manual' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Body', value: '5-door hatchback' }, { label: 'Engine', value: '1.0 litre turbo petrol' }, { label: 'Trim', value: 'Trend' }], features: [], description: 'This 2016 Ford Fiesta 5-Door 1.0T Trend is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 134 879 km on the clock. It has manual transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-16', make: 'Renault', dept: 'used', tag: 'CARMAX pre-owned', name: '2022 Renault Koleos 2.5 Dynamique', price: 'R 209 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2022' }, { label: 'Mileage', value: '107 303 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '2.5 litre petrol' }, { label: 'Trim', value: 'Dynamique' }], features: [], description: 'This 2022 Renault Koleos 2.5 Dynamique is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 107 303 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-17', make: 'Jetour', dept: 'used', tag: 'CARMAX pre-owned', name: '2026 Jetour T2 2.0T Xplora XWD', price: 'R 579 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2026' }, { label: 'Mileage', value: '8 260 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Drivetrain', value: 'XWD (all-wheel drive)' }, { label: 'Engine', value: '2.0 litre turbo petrol' }, { label: 'Trim', value: 'Xplora' }], features: [], description: 'This 2026 Jetour T2 2.0T Xplora XWD is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 8 260 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+      { id: 'used-18', make: 'Jetour', dept: 'used', tag: 'CARMAX pre-owned', name: '2025 Jetour Dashing 1.5T Momentum', price: 'R 329 900', monthly: usedNote, photos: [], specs: [{ label: 'Year', value: '2025' }, { label: 'Mileage', value: '30 639 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Fuel', value: 'Petrol' }, { label: 'Engine', value: '1.5 litre turbo petrol' }, { label: 'Trim', value: 'Momentum' }], features: [], description: 'This 2025 Jetour Dashing 1.5T Momentum is a CARMAX pre-owned vehicle at Star Motor Group Vanderbijlpark, with 30 639 km on the clock. It has automatic transmission and runs on petrol.\n\nContact Lerato to confirm availability, ask for more photos, and arrange a viewing or test drive.' },
+    ];
+    const nissanNote = 'Price from the Star Motor Group used stock list on 29 November 2026. Confirm the current price and availability with Lerato.';
+    const nissanCars = [
+      { id: 'nissan-1', make: 'Volkswagen', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2023 Volkswagen Polo Hatch 1.0TSI 70kW Life', price: 'R 259 900', monthly: nissanNote, photos: ['437f9db8747025b14abb3c7ca39707e3', 'e6bea50631dd8104129304b2cb047ba8', 'c5afd202c38e5d2b1daa7cd882a419f3', '1b76bee1f75482816bd238a88b832aab', '06449d2cef322410bb2669d00eedf82f', '5ec2cff46b1be6b8eb40fbb1717b5b77', 'f6fc05bd2b60c685853589255645b8d9', 'aa2c954b3bce626d6cf40d5ff7e6a16f', 'a1fc2afd2722dc78582f1445f73014ef', '963bb9e0ef48c3dc884df7097dc9cb0d', '0078fd083676580124d4c36c8ecab6d8', '63f2c841fe9ca3e208c923989a349fb6', 'a9141936c4d27f6d3d75f972212d1f82', 'f9fb9b51a9a6111894180c647a4fd96e', '42f30e92d9fa89998d9a6c71fdd8bd1a', '8274ab774aa2e8ee8aebb892366d3082', '8bec8eebcd06f6ef2797f37385a8e074', '867ee8c528734c616a3f6c4c5a3aae83'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Volkswagen' }, { label: 'Year', value: '2023' }, { label: 'Mileage', value: '48 438 km' }, { label: 'Transmission', value: 'Manual' }, { label: 'Engine', value: '1.0 litre turbo petrol (TSI)' }, { label: 'Trim', value: 'Life' }, { label: 'Colour', value: 'White' }], features: ['Digital instrument cluster', 'Park Distance Control', 'Touchscreen infotainment', 'Cruise control', 'Alloy wheels', 'Multifunction steering wheel'], description: 'This 2023 Volkswagen Polo Hatch 1.0TSI 70kW Life is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 48 438 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-2', make: 'Renault', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2026 Renault Triber 1.0 Iconic Auto', price: 'R 214 900', monthly: nissanNote, photos: ['8f9f44ea974f1df42c4007d74cd648fd','52938c49342a5ee266e353d79240be5b','b1544da0c06cd37725a460751f868462','e704e1e5e80a69e194aad4600a3ab993','687bdf65a7c3465be7efe9798b1c6e39','dbcb270c3acee44fa95651dbe2beb319','006b73be1f193430b8864bac1515acdd','e3e1aa086c92a4f53132477ba32fe2db','e09e710f6a040ff32cabfabbca7bc47c','04a7d09eeb75df2b707280b425c688e4','bfcf006b11ecfa512f3576c6de7c0725','f7733cceb1b4de7e4f299d8e0d12b8e6','6ee8bc9808ba68a9b231381709bf4383','d086c3fe8f9a6c386568d266f2ab60df','abab09bca28611190bf81d32a50c17f0','e5fca28479589282ad28b9bb52a7d03c','a863a39b61423343d16ae75fe93549f1'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Renault' }, { label: 'Year', value: '2026' }, { label: 'Mileage', value: '24 000 km' }, { label: 'Transmission', value: 'Automatic (AMT)' }, { label: 'Engine', value: '1.0 litre petrol' }, { label: 'Body', value: '7-seater compact SUV' }, { label: 'Trim', value: 'Iconic' }, { label: 'Colour', value: 'White with black roof' }], features: ['7 seats with third row', 'Touchscreen infotainment', 'Reverse camera', 'Rear parking sensors with display', 'Digital instrument cluster', 'Push-button start', 'Air conditioning', 'Cloth seats', 'Wireless phone charging pad', 'USB port', '15-inch alloy wheels', 'LED headlights and tail lamps', 'Front fog lamps', 'Roof rails', 'Rear spoiler'], description: 'This 2026 Renault Triber 1.0 Iconic Auto is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 24 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-3', make: 'Nissan', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2026 Nissan Magnite 1.0 Turbo Acenta Manual', price: 'R 274 900', monthly: nissanNote, photos: ['1c45e3e8c5847c6294cf6417f18cd62c','c9aa526d69d253ee97f0c4810354e3eb','fc7df56e2e25cec0f4968d1120ebc550','ca8211be63ca091fb51e75fea99e08fb','4e2dd1e1d4995743606c2327bd5ff35e','cac1f516e960b1fd111de82d64a68669','ceee46c1270c5b41484b81c99c29889f','95e1a54c97f3f5bb3b8a3a4d9b7ed9d7','692f4c7bb278152ca1172080dbea15ba','9733eae1bc93ab7bc6bb489e1db8dad6','af37e8439104d29dbc761b3333a8f26b','9334811ad35a06e52a3f3d24cc1ff71d','2aa16ae25801ab2a3e98136e3ff86d00','07b4e0d156fbf7e93f31f0ce1d9cd868','a4fa214fbb734413496dceaa0749d619','326b315c97e5bba55a891fec0fa8439a','0c9562d754d61833949c73f3b91fdaf3','95057ed33b57bfa11471f0bba9169440','38d2304b13ec48cb268e23236b0e6a0e'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Nissan' }, { label: 'Year', value: '2026' }, { label: 'Mileage', value: '1 000 km' }, { label: 'Transmission', value: 'Manual (5-speed)' }, { label: 'Engine', value: '1.0 litre turbo petrol' }, { label: 'Body', value: 'SUV' }, { label: 'Trim', value: 'Acenta' }, { label: 'Colour', value: 'White with black roof' }], features: ['Touchscreen infotainment', 'Reverse camera', 'Rear parking sensors', 'Digital instrument cluster', 'Push-button start', 'Cruise control', 'Steering-wheel audio and phone controls', 'Cloth seats with front armrest', '16-inch alloy wheels', 'LED headlights and LED tail lamps', 'Front fog lamps', 'Roof rails', 'Rear spoiler'], description: 'This 2026 Nissan Magnite 1.0 Turbo Acenta Manual is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 1 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-4', make: 'Nissan', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2026 Nissan Magnite 1.0 Acenta Manual', price: 'R 234 900', monthly: nissanNote, photos: ['234b87bae80de0428e7faf8182e3ac8b','fdb9d05d7d8bb70fe3365615a71f1363','0559c82eb52f4e27ed546573bdb5d222','d826a2f78af02fa35d081509b8ef20c7','a06b0c295d9956546d8be06fd4d60fd8','c1c1ad3f274318996a1a2c79ca6b63fe','461b0fe5a7ffcfb17cc970984794654e','37f5b9586b362af84003f57419d71a0a','fa4ae090d1bcd67d91578a3b3e8636d0','b5a3f7a436cf7a2eaa7f1c569e5c19e1','a5ca78dc72414044b0233d7f7d35c248','e9e9158d1684ebd453464d88431458c6','fd6beee215340034d8eb11ef7cc80729','cb2fbcf04d3ec37db4e543ba247beb95','5d256d3c5c971758f81fb68824cfc122','f33f1830f6c8c291f8253bc923ed4588','d752281c93a13d6ed6ca2269dcd3d33f','925c330731e0721417c63bab194f597e'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Nissan' }, { label: 'Year', value: '2026' }, { label: 'Mileage', value: '9 000 km' }, { label: 'Transmission', value: 'Manual (5-speed)' }, { label: 'Engine', value: '1.0 litre petrol' }, { label: 'Body', value: 'SUV' }, { label: 'Trim', value: 'Acenta' }, { label: 'Colour', value: 'Silver' }], features: ['Touchscreen infotainment with smartphone integration', 'Reverse camera', 'Rear parking sensors', 'Digital instrument cluster', 'Automatic climate control', 'Push-button start', 'Steering-wheel audio and phone controls', 'Cloth seats', '16-inch alloy wheels', 'LED headlights and LED tail lamps', 'Front fog lamps', 'Roof rails', 'Rear spoiler'], description: 'This 2026 Nissan Magnite 1.0 Acenta Manual is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 9 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-5', make: 'Renault', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2017 Renault Duster 1.5dCi Dynamique', price: 'R 139 900', monthly: nissanNote, photos: ['0dd3c164ca53b2a0a3828168ec4666f1','ada6a5898f29bde016378bbea37b28f7','ff8512b098f90fdcbe00f49cc084770d','1c650b1d0861c89cfb628403fb359683','1c9c46645d1353ffbcb9cdfe93923ce6','e1602da0dc5fb64e01cce8a1e83e02b6','ce8f1353d9a8aece31d00566541bb0ce','97281d6ec6bffd1bf01d0033ec59f17c','948d35b532497c3adf4b355eaca47f80','7bfa58de08b301bd76f6abcdc57b9a9c','d2d3e33949dfbf1d5649eb2e0c4971f4','290a759a99506a5cad5a69fa4ccf5b8d','7aeab411ef41a98e066b48fcee971c98','fae14da0cc22b8b1c6d4714114492c27','9e22abf523668950716de31e284667d6','12fb49ee0e15ecc3ad0863d2ca4ac73e','65085557a994065399cf031213fa7a16','6d1b1eb1c36ee1e396493753820a8565','a2206e26a1476a052230c1b705b241ce'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Renault' }, { label: 'Year', value: '2017' }, { label: 'Mileage', value: '165 000 km' }, { label: 'Transmission', value: 'Manual (6-speed)' }, { label: 'Engine', value: '1.5 litre turbo diesel (dCi)' }, { label: 'Body', value: 'SUV' }, { label: 'Trim', value: 'Dynamique' }, { label: 'Colour', value: 'Grey' }], features: ['Leather seats', 'Touchscreen infotainment with USB input', 'Reverse camera', 'Rear parking sensors', 'Cruise control with speed limiter', 'Air conditioning', 'Alloy wheels', 'Front fog lamps', 'Roof rails', 'Side steps', 'Towbar'], description: 'This 2017 Renault Duster 1.5dCi Dynamique is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 165 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-6', make: 'GWM', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2021 GWM P-Series 2.0TD Double Cab LT 4x4', price: 'R 299 900', monthly: nissanNote, photos: ['44a159b9fa024f92e2b2c0b3e7dc9117','5314b66f5f292876af716098136d4712','b4b72d91e4681fb11e92cd30dd86475e','aaca3101b5657c655a46cff079fbd330','34ccb18a5354f732ff0325a02b0440ca','71b309dabcb5ab4f9b41ecb953420b2b','07f547de6dfaf1fb2395e18b0d3ce7e0','227b616e27fe12e42394ca0e163a954d','089013fdfbc3cbe0d4ff9b894cc0d8f1','793550ec606569770aab1662180adeb2','22045cd9a43d81251fd448877eefe517','b263b0efafb8fcebf2c996a12d22a411','e471ee493ebf39be8064ea696cf94b43','e4fa552ec8b194259e43fa92df48ec42','0c7ca0de27ecb2a285edbc56a3e8cdf2','19a027462f104a7cfa614b95aedfb3a1','8c057df293b3d54a5abfa0f702514cc6','d10185614543908acce072989b0d659a'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'GWM' }, { label: 'Year', value: '2021' }, { label: 'Mileage', value: '125 000 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Engine', value: '2.0 litre turbo diesel' }, { label: 'Drive', value: '4x4' }, { label: 'Body', value: 'Double cab' }, { label: 'Trim', value: 'LT' }, { label: 'Colour', value: 'Silver' }], features: ['4x4 with terrain selector', 'Leather seats', 'Touchscreen infotainment', '360-degree camera', 'Rear parking sensors', 'Cruise control', 'Push-button start', 'LED headlights', 'Alloy wheels with all-terrain tyres', 'Sports bar and load bin cover', 'Side steps', 'Towbar'], description: 'This 2021 GWM P-Series 2.0TD Double Cab LT 4x4 is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 125 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-7', make: 'Volkswagen', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2021 Volkswagen T-Roc 2.0TSI 140kW 4Motion R-Line', price: 'R 309 900', monthly: nissanNote, photos: ['c7765817bc4fae1a77e2acb76c307e3c','2f5d1e1c43e4adfbc8d467a38864c82b','6d2e3944822244f218a8a5918cbeddfb','24ead2e39df1b8c0bcdb529136466ab3','66b51f31c73e506df42ffee664a6d30f','014248ea2dbe9355676e19ae468a413e','a5fa6673330813b78fe1f99edfc73a12','15c26bc4faba18f26387db2070ec9b90','658380049b493180d907cd506f8386c0','c579c49c7abaaec1ce882680d3c3bf30','328a26a03e30f609a5d2d56f0d8ea64e','9af215b1806ec0a803b44ea5fcf468ae','3db2bfa649022859de4a8fa60e9937e4','87c71504f64599934b70c3edc4369026','4bdefe6153da05cb14beb1deed56e00a','b2385c32f3bf2ad19cdbc23a2db58868','0593554f88b5ffec7deef673fd422786','e2dc1d76ab73a0c73acfd0c9ae4737fc','7710755b5082c8f53ae4bc80545dd6ec','77afabb6520f00b9258110e13267b537'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Volkswagen' }, { label: 'Year', value: '2021' }, { label: 'Mileage', value: '124 000 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Engine', value: '2.0 litre turbo petrol (TSI) · 140 kW · 4Motion' }, { label: 'Trim', value: 'R-Line' }, { label: 'Colour', value: 'White with black roof' }], features: ['Panoramic sunroof', 'Digital instrument cluster', 'Rear-view camera', 'Park Distance Control', 'Touchscreen infotainment', 'Leather seats', 'LED headlights', '19-inch alloy wheels', 'Multifunction steering wheel', 'Roof rails'], description: 'This 2021 Volkswagen T-Roc 2.0TSI 140kW 4Motion R-Line is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 124 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-8', make: 'Fiat', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2017 Fiat Fullback 2.5DI-D Double Cab', price: 'R 259 900', monthly: nissanNote, photos: ['84a58db4d1445f9b9a43139b4a2f6b62','f91fec1bcb09b2629d49e81b606fbf32','120ff7c11b2b677b1776101674fed358','bc7fcaff1f916d4f825677a982f02fc1','1a3150f570160b2979cd7f17f6c04d4a','6f68f17c86811b16979c5a779864bba6','8818a1e07a6f35f0872b0958ac7a8b44','8947a748b0069c45ecc75c3824c62959','04192ee4860aa70beb8616fd23a2ce7a','aa96dfb8c7912f8ea9bbd1f4e0fc6c07','7ac4dde240850cc65e662f72d2c4c03b','74bd4603a0a4b41f2e8b18bec0a49a5d','876047215ff5177c1cf28c1dbb74a552','00104d4f583bb00a594e352697b71c6c','de65b375cd9122a84cf0f3b0239a49f5','67a7aafe1533b4c5f7a6899cd29f06e1','32c028716389a4dbe063ddb1cdda95ad','60a2737b33328616ac27c86c30b41caf','5d925ba4f7158e46b4d8224396ff24b9'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Fiat' }, { label: 'Year', value: '2017' }, { label: 'Mileage', value: '151 000 km' }, { label: 'Transmission', value: 'Manual' }, { label: 'Engine', value: '2.5 litre turbo diesel (DI-D)' }, { label: 'Body', value: 'Double cab' }, { label: 'Colour', value: 'White' }], features: ['Leather seats', 'Touchscreen infotainment', 'Rear-view camera', 'Cruise control', 'Alloy wheels', 'Canopy', 'Nudge bar with LED spotlights', 'Side steps', 'Rear step bumper', 'Towbar', 'Sports bar', 'Bonnet guard and window visors'], description: 'This 2017 Fiat Fullback 2.5DI-D Double Cab is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 151 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-9', make: 'Chery', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2026 Chery Tiggo 4 Pro 1.5 LiT Manual', price: 'R 239 900', monthly: nissanNote, photos: ['8cd54a7a4be1245cd0778c9a2b133b71','f57cca35ac779bed818f0693a238850e','3336a57047d7877e91e730af665e6ffb','2366594f58ccd20de1356eb90846f806','4adbc28cae226d6661a408392976af6d','5a8554f1b22a5bd6b97f8b123e36ade5','e64fc1f06a38cab72d98e35342841b14','ea9b0227eda0178102aaa5c0758604e7','7af5b09469034ef41e558e6f82cd2652','46c7d232aa0acc2a4ddf87464c6ffeef','fa8c809e7fcd14f80f136fd1a849e7cc','ed264da8384446821ff586a231040eda','cb5243a06516daedfc3c1ad639d9258c','a833aee4407451f879b276d29401ba5c','518efd4940e13646249fcf64b09cb016','823d9e15c03d8276eeb1ed55b1a8df27','906336b4b685afdbc5e24410d00fda45','691d697dbabc1622b43f1f1700d2d70b'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Chery' }, { label: 'Year', value: '2026' }, { label: 'Mileage', value: '12 323 km' }, { label: 'Transmission', value: 'Manual (5-speed)' }, { label: 'Engine', value: '1.5 litre turbo petrol' }, { label: 'Body', value: 'SUV' }, { label: 'Colour', value: 'White' }], features: ['Leather seats with red stitching', 'Touchscreen infotainment', 'Rear-view camera', 'Rear parking sensors', 'Push-button start', 'Climate control', 'Steering-wheel audio controls', 'Alloy wheels', 'Roof rails', 'Rear spoiler'], description: 'This 2026 Chery Tiggo 4 Pro 1.5 LiT Manual is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 12 323 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-10', make: 'Mahindra', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2021 Mahindra Pik Up 2.2CRDe Double Cab S6 Karoo', price: 'R 259 900', monthly: nissanNote, photos: ['874131a7d066501ef81a6ed40a2529a5','65fe312397dc1df916955be74116cf12','b717660be89131d132bc464ffd2d7bba','99966ff8fb01f215fd5a5dcb38382786','659fc7f7e80c258b6989d650f670ccfa','aa23e1e64f7a707c1ad30ea36b69e5e3','ff5e672b0ea67a236e3a5bf1c9047539','45cd71f799bdaad8fa049f3e16afd586','f611821695aefaf00efa03782196dcd9','fe83fb578db43ffd5a3c947e4f6c0219','fa2f43655bbd5155b3d66f4dc6aebe6b','666a993cbf2ccf7a7d115427751a849c','325f20c147e6ea346104e0135d2c4cf8','8cd2baaccf4e14aff8d8a39de4036ed3','85499e8d4fc8cda4063b10e1934852da','e50b867cc2f2739a13c07f507d8222ac','21dcd3249a9c094fdb7d02c14854ac5c','9f68a6b30d7d5ddeb3a21276739fae5c'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Mahindra' }, { label: 'Year', value: '2021' }, { label: 'Mileage', value: '92 000 km' }, { label: 'Transmission', value: 'Manual (5-speed)' }, { label: 'Engine', value: '2.2 litre turbo diesel (mHawk)' }, { label: 'Body', value: 'Double cab' }, { label: 'Colour', value: 'White' }], features: ['Karoo edition styling', 'Cloth seats', 'Radio with Bluetooth and phone controls', 'Air conditioning', 'Cruise control', 'Black alloy wheels with all-terrain tyres', 'Nudge bar', 'Side steps', 'Roll bar', 'Soft load-bin cover', 'Towbar', 'Bonnet scoop', 'Fog lamps', 'Window visors', 'Fender flares'], description: 'This 2021 Mahindra Pik Up 2.2CRDe Double Cab S6 Karoo is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 92 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-11', make: 'Haval', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2019 Haval H2 1.5T Luxury Auto', price: 'R 159 990', monthly: nissanNote, photos: ['2ac90af3830e3198ab67efdaa021288c','1a869c94ee108eb0e3e47bf8b3e4f47d','843823d452755bdc399032ae3186da47','37ba8006e04e78dc7b497e0c39650f22','cbc61f7abc43e0017f02ea361e642fa5','78b6b4363c0af81f88da530ca3209dd6','80e691a4a7ad7dc7b0ddc6364da25721','0e93da1acacd405b7e3819082c08aaa3','4b4ae4e6a5a15904bef8e2f6cd122b6c','c17f431d198fa622a969004684e03ff5','248bf2ea45f489546d569de839597a2e','a3526b607375b5b31317695ceadec184','3e3b21d51d1dc8e78f7eacf83791f5e4','b0ed675dfba50ec86bf307c01141783c','a5d300a8179da41a51aa920a6193de75','378501a1d34421b1d5cb7572e88fc9b7','310a5bfc2e75531417267cecc0af8a9c','b112dd78d99e566ab95cc11e680e2a30','4a198e5f808b516d0d0c9e77ce41036c','845088e5327b87efdb403a4c57f36cbf'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Haval' }, { label: 'Year', value: '2019' }, { label: 'Mileage', value: '162 000 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Engine', value: '1.5 litre turbo petrol' }, { label: 'Trim', value: 'Luxury' }, { label: 'Colour', value: 'Black' }], features: ['Sunroof', 'Leather seats', 'Touchscreen infotainment', 'Rear-view camera', 'Rear parking sensors', 'Cruise control', 'Push-button start', 'Tyre pressure monitoring', 'Alloy wheels', 'Roof rails', 'Towbar'], description: 'This 2019 Haval H2 1.5T Luxury Auto is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 162 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-12', make: 'Audi', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2021 Audi Q2 35TFSI', price: 'R 324 900', monthly: nissanNote, photos: ['057e255bc0c7d6d36a67b14407a26dc3','2ff759a06bd5a649d6df257db4a4a5c1','a89b4f051fc2aadcd8e790cb848d92e8','bf7d31f9feaf43e84df8d15deaaa9fdd','3e1b24ba61f17ab8cf952ec22e44b287','94c75d7758ae1d3b3503dd528a70a0dd','f166f9369f2167114de76a17e79698b3','730b839c3350977bd479b916c932898a','63a8b32131dd443329784e72cf996a12','697183b67ef205c5801febd3c4be1e21','fca2801520917bee628e9171524be84b','c80504a7a0e8365da73592d13de6f1f3','5f33b8dc86b5b02ccad0ddf489025f89','570c02536ac5b095c0b7a121c930e56d','ee2c488bde427c0ccb37ad7d32f21ede','4966eefe0a3714d4024f1709228a62d9','df4afb42ef7ae50b453d2842394fc5e4','f2cfb8e3b4148341bd1e55a7c4a52407','a1c60fe8c50b92a5bd7187d7b5d75868','731c41f1f4ec0558384f6d64fad9e7d0'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Audi' }, { label: 'Year', value: '2021' }, { label: 'Mileage', value: '74 824 km' }, { label: 'Transmission', value: 'Automatic (S tronic)' }, { label: 'Engine', value: '35 TFSI turbo petrol' }, { label: 'Body', value: 'SUV' }, { label: 'Colour', value: 'Grey' }], features: ['Audi MMI touchscreen infotainment', 'Front and rear parking sensors with display', 'Dual-zone climate control', 'Multifunction leather steering wheel', 'Cloth seats', 'LED headlights', 'Start-stop system', 'Alloy wheels', 'Rear spoiler', 'Bonnet guard'], description: 'This 2021 Audi Q2 35TFSI is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 74 824 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-13', make: 'Jetour', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2025 Jetour Dashing 1.5T Momentum', price: 'R 344 900', monthly: nissanNote, photos: ['122f3768b2e401da93a2bf223ec1bb08','fa8c854351640f25e58e6bd6b35bbd06','2ff5b258db5809c58fc2a1788ee87c5c','3909af9d8c7903446d6d872238c2a4c3','cae58b906c61fd03101b1cbb55da0ca8','06fc99a9603658934340972da79d163c','2f759e3d4088b294afd0c0f8b2a404ed','48ffcabf5885c32306b1a0cc85d36f8f','5f14525a3dedd9b41af819d5a1a749cd','95cf5071d35222f64f300dbff67cd8e0','a1edb283a500f0088c79d07a5a7b1fbe','13c1729a5cc074bf2d6c123ce0b604aa','d4974488aff90fbdb105a03452809c60','4ec736901823da24b82165b119d6f3c3','e10e4ee78245e4ab47c30cdb1adf86be','21bcd4b9f56e4a2afed0d159ea2fb129','b5217b1027259c20e24fba2705288243','5441c0c1ce8ea458404de8d2b1caf2ad'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Jetour' }, { label: 'Year', value: '2025' }, { label: 'Mileage', value: '30 000 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Engine', value: '1.5 litre turbo petrol' }, { label: 'Trim', value: 'Momentum' }, { label: 'Colour', value: 'White' }], features: ['Twin digital screens (instrument cluster and infotainment)', 'Rear-view camera', 'Rear parking sensors', 'Leather seats with red stitching', 'Push-button start', 'Multifunction steering wheel', 'Cruise control', 'Alloy wheels', 'LED lights', 'Boot cargo cover'], description: 'This 2025 Jetour Dashing 1.5T Momentum is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 30 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-14', make: 'Kia', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2023 Kia Picanto 1.2 X-Line Auto', price: 'R 219 900', monthly: nissanNote, photos: ['17474da77bbd24d7fb07d98f281ff4c6', '67a7490b96d83707bdcb66a6a780a695', 'a1d3b08fc530d5aa78ec66ee6a5ad5f2', '0bf6b8d247341ffb3f2e2387a7abce4f', '7228b20412b085f5028db22fc5b0dcd4', '9fddd94b4d5cbc57fcc777eb1cd6ed7a', '26319d9b26a8c8913c3dba836297852e', 'e8861c7aae8b5b664972850353f95f5e', 'c78006287bb7ce5f81f77c9d24bd34b8', '109db1c7c4417fa021195bd5616067f3', 'b5a54c12b600caeef594dd23820c7ca9', 'f5bba2e83d9223c660dd3f9a750fbfad', 'fa82b33c341ec750d79c0e99ba6a79e9', 'b9ccbe65580d0f33a4f27127065d8e80', 'c70a8de4a48c9d3996bc54569e4568aa', '213b641e0b82bcd8b315e7a22701993b', 'ddfd18447aefdfdb2e0eefddba55bc31'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Kia' }, { label: 'Year', value: '2023' }, { label: 'Mileage', value: '42 000 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Engine', value: '1.2 litre petrol' }, { label: 'Trim', value: 'X-Line' }, { label: 'Colour', value: 'Grey' }], features: ['Sunroof', 'Reverse camera', 'Alloy wheels', 'Leather seats', 'Rear parking sensors', 'Multifunction steering wheel'], description: 'This 2023 Kia Picanto 1.2 X-Line Auto is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 42 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-15', make: 'Isuzu', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2021 Isuzu mu-X 3.0', price: 'R 419 900', monthly: nissanNote, photos: ['440b2b8f23edc4f7b731658aa56b9472','8ac4a93f9a70ac20dbbbb34e3ef7b346','a389677b29c92eb38bb0aa314eb47fba','ad16ee5eb2496e3ebe7bc36c5557204c','1ff149ec6c7aec86ba39052e3720aa6e','3c484044197e9a0a97434b06c9491bf8','d9a8b3954228ade0f2985cb1caa08763','278f45d91a7f85e5fc596f1e49bacd90','f8aa2d01b9e8f0e6d7ed9c71ae8ec57d','cb403397edf39b4c58cd54d283ce0821','0bf55d94b1a4b70062d1c1b04c89a3e0','5d4cbf5387a176ec415180503300b7c9','55097d7d5e7e5150717594a783a742d5','92e50dccc8c528276b12d6b1619b1939','0968e04be079fb6e43aa3d0b5066517d','62ca6017377d91a5ce905f07d05b517c','37dcf4ba39582080abb8460cb4822e2d'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Isuzu' }, { label: 'Year', value: '2021' }, { label: 'Mileage', value: '96 000 km' }, { label: 'Transmission', value: 'Automatic' }, { label: 'Engine', value: '3.0 litre turbo diesel' }, { label: 'Body', value: '7-seater SUV' }, { label: 'Colour', value: 'White' }], features: ['Leather seats', 'Third row of seats (7 seats)', 'Touchscreen infotainment with Bluetooth', 'Rear-view camera', 'Automatic climate control', 'Cruise control', 'Steering-wheel audio and phone controls', 'Alloy wheels', 'Roof rails', 'Side steps', 'Towbar', 'Projector headlights and fog lamps', 'Rear spoiler'], description: 'This 2021 Isuzu mu-X 3.0 is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 96 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+      { id: 'nissan-16', make: 'Mahindra', dept: 'nissan', tag: 'Star Nissan pre-owned', name: '2019 Mahindra TUV300 1.5CRDe T8', price: 'R 129 900', monthly: nissanNote, photos: ['1cee16834e848036eddc7e5571caaa03','b5f776317936b793bd4eee2c0f7a2b51','38ecf575f319e688cca435fc4350625c','433fa248ee3e2a62963d58b0122d2d3c','1a01d2785a1fbeffce6c828e171ca62c','d6c83102deb50cf3ef4f410a56447e22','95eb4ece09848a6277c62c5ae11d3c40','2762411dd780f74068e9df642f8f01fe','04dfea68d097d6ac0479b1a96a057636','e061bfc8b001c403b1d2f0c3dee4c421','9fc6e55411ded0faaa89b2f85c2623bb','f10092e2a6facba36a9e128d66f7c45b','5effe0565e4648cce4d984719dc3fa98','db6b76780215046b65f57603af8a1b66','36be3cbf4d582d6d83689096343f08b5','3f1a4ada5f6f2626416adc9ca71c1b7b','24e3870bd52fc0aa7931bebca42e36b6','32cbaabec42ec865429f65f3a37311d2','9a812044c75fdd078b63f42a547dee4a','841c958b9ad2d537460ad9f40b44873f'].map((x) => '/_blob/' + x), specs: [{ label: 'Make', value: 'Mahindra' }, { label: 'Year', value: '2019' }, { label: 'Mileage', value: '108 000 km' }, { label: 'Transmission', value: 'Manual (5-speed)' }, { label: 'Engine', value: '1.5 litre turbo diesel (mHawk)' }, { label: 'Body', value: '7-seater SUV' }, { label: 'Colour', value: 'White' }], features: ['7 seats (with fold-up rear jump seats)', 'Cloth seats', 'Radio with Bluetooth and phone controls', 'Air conditioning', 'Steering-wheel audio controls', 'Electric windows', 'ECO mode', 'Rear parking sensors', 'Alloy wheels', 'Roof rails', 'Side steps', 'Towbar', 'Fog lamps', 'Rear-mounted spare wheel'], description: 'This 2019 Mahindra TUV300 1.5CRDe T8 is a Star Nissan pre-owned vehicle at Star Motor Group Vanderbijlpark, with 108 000 km on the clock.\n\nContact Lerato to confirm availability, ask for photos, and arrange a viewing or test drive.' },
+    ];
+    const visibleCars = [].concat(cheryCars, omodaCars, jaecooCars, jetourNewCars, tataCars, [jetour, ranger, everest, everest24], usedMore, nissanCars)
+      .filter((c) => c.dept === tab)
+      .map((c) => {
+        const n = c.photos.length;
+        const i = Math.min(sel[c.id] || 0, Math.max(n - 1, 0));
+        return Object.assign({}, c, {
+          book: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ tCar: c.name, page: 'test-drive' }); try { window.scrollTo(0, 0); } catch (x) {} try { location.hash = 'test-drive'; } catch (x) {} },
+          zoom: () => this.setState({ lb: { id: c.id, i: i }, lbZ: 1 }),
+          multi: n > 1,
+          prev: () => this.setState({ photos: Object.assign({}, sel, { [c.id]: (i - 1 + n) % n }) }),
+          next: () => this.setState({ photos: Object.assign({}, sel, { [c.id]: (i + 1) % n }) }),
+          enquireText: (() => {
+            const L = ['Hi Lerato, I would like to enquire about this car from your website:', ''];
+            L.push('Car: ' + c.name);
+            L.push('Type: ' + (c.tag || (c.dept === 'used' ? 'CARMAX pre-owned' : 'New')));
+            L.push('Price: ' + c.price + (c.wasPrice ? ' (was ' + c.wasPrice + ')' : ''));
+            if (c.specs && c.specs.length) {
+              L.push('Key specs:');
+              c.specs.slice(0, 5).forEach((sp) => L.push('- ' + sp.label + ': ' + sp.value));
+            }
+            L.push('');
+            L.push('Please let me know:');
+            L.push('1. Is it in stock, and in which colours?');
+            L.push('2. What is the final price and what finance options are there?');
+            L.push('3. When can I see it or book a test drive?');
+            L.push('');
+            L.push('My name: ');
+            return L.join('\n');
+          })(),
+          hasVariants: !!(c.variants && c.variants.length),
+          hasDescription: !!c.description,
+          hasLink: !!c.link,
+          hasWas: !!c.wasPrice,
+          hasMonthly: !!c.monthly,
+          hasPhotos: n > 0,
+          noPhotos: n === 0,
+          hasFeatures: !!(c.features && c.features.length),
+          mainPhoto: c.photos[i],
+          thumbs: c.photos.map((src, k) => ({
+            src: src,
+            n: k + 1,
+            style: thumbStyle(k === i),
+            pick: () => this.setState({ photos: Object.assign({}, sel, { [c.id]: k }) }),
+          })),
+        });
+      })
+      .map((o) => Object.assign(o, {
+        mailOpen: st0.mailCar === o.id,
+        copyLabel: st0.mailCar === o.id && st0.mailCopied ? 'Copied. Now paste it into your email' : 'Copy message',
+        toggleMail: () => this.setState({ mailCar: st0.mailCar === o.id ? '' : o.id, mailCopied: false }),
+        copyMail: () => {
+          const sel = () => { const t = document.querySelector('textarea[readonly]'); if (t) { t.focus(); t.select(); } };
+          try { navigator.clipboard.writeText(o.enquireText).then(() => this.setState({ mailCopied: true }), sel); } catch (e) { sel(); }
+        },
+        enquire: 'https://wa.me/27846272685?text=' + encodeURIComponent(o.enquireText),
+        enquireMail: 'https://mail.google.com/mail/?view=cm&fs=1&to=leraton%40starmotor.co.za&su=' + encodeURIComponent('Enquiry: ' + o.name) + '&body=' + encodeURIComponent(o.enquireText),
+      }));
+    const reviewData = [["Jan Devenish", "G", 5, "Lerato from the Vanderbijlpark branch is such a lovely lady! She exceeded all my expectations throughout the process of buying a car for my mom. She was friendly, helpful, professional, and made the whole experience so much easier. Her dedication and excellent service truly deserve recognition. She is simply the best, and I would highly recommend her to anyone looking to buy a car. Thank you, Lerato, for making this such a pleasant experience!"], ["Simoné Liversage", "G", 5, "I had such a great experience buying my C5 Omoda thanks to Lerato! She was incredibly friendly, helpful, and made the whole process smooth and stress-free. Her excellent customer service and warm personality really stood out. Thank you, Lerato, for going the extra mile. I absolutely love my new car!"], ["Annette Erasmus", "G", 5, "Thank you so much to Lerato who gave us 5 Star service. She was constantly trying to accomodate us, even after hours."], ["Zusakhe Ndabetha", "G", 5, "I got my brand new Toyota hilux thanks to Lerato, her dedication and commitment to customer service is exceptional"], ["Mphonyana Mohapi", "G", 5, "I brought a 2025 nissan magnite from lerato at star motor group #carmax I was happy with her service thank u CarMax thank u lerato"], ["Cmo ChildofGod", "G", 5, "Just bought a 2025 Suzuki Ertiga from Lerato at Star Motor Group #carmax, she has provided me with the excellent service thank you CarMax and Lerato."], ["Zamokuhle Ntombela", "G", 5, "Just say u brought a 2026 chery tiggo 4 from lerato at star motor group #carmax I was happy with her service thank u CarMax and lerato"], ["akli Mouloud", "G", 5, "I really thank you Lerato for the care and Ur passion and Ur smile that u gave us. It was nice doing business with I’m so happy thank you"], ["Cephas O", "G", 5, "I recently bought a used car in excellent condition from CarMax, and my experience was phenomenal. Christo made the process seamless. I had an external inspector check the car, and it was exactly as Christo described. That transparency was very important to me, as I’ve had negative experiences with other dealers. They delivered the car about 100 km to me, and Lerato handled the handover efficiently. They even included a little treat, which was a really unique touch. I’ll definitely recommend CarMax!"], ["Konanani Seatholo", "G", 5, "What a beautiful service! I met Lerato in a queue to see the doctor, where she had taken her sick child. She overheard me speaking to a car dealership agent about buying a Tiggo Pro 7. The agent was supposed to send videos of the car, but…"], ["Ursula P", "A", 5, "Excellent service from Lerato! She was friendly, professional, and knowledgeable…"], ["Jani C", "A", 4.5, "Thank you, Lerato Ngobeni, for the excellent and friendly service and assistance."]];
+    const reviewsAll = !!(this.state && this.state.reviewsAll);
+    const revOpen = (this.state && this.state.revOpen) || {};
+    const revList = reviewData.map((r) => {
+      const g = r[1] === 'G';
+      const full = Math.floor(r[2]);
+      const stars = '\u2605'.repeat(full) + (r[2] > full ? '\u00bd' : '');
+      const isLong = r[3].length > 170;
+      const open = !!revOpen[r[0]];
+      const cut = r[3].slice(0, 150).replace(/\s+\S*$/, '') + '\u2026';
+      return { name: r[0], initial: r[0].charAt(0).toUpperCase(), stars: stars, text: isLong && !open ? cut : r[3], isLong: isLong, toggleLabel: open ? 'Show less' : 'Show more', toggle: () => this.setState({ revOpen: Object.assign({}, revOpen, { [r[0]]: !open }) }), source: g ? 'Google review' : 'AutoTrader review', link: g ? 'https://www.google.com/maps/search/?api=1&query=CarMax+Vanderbijlpark' : 'https://www.autotrader.co.za/dealer/carmax/103888', linkLabel: g ? (r[0] === 'Konanani Seatholo' ? 'Read the full review on Google' : 'See it on Google') : 'See it on AutoTrader' };
+    });
+    const openB = st0.openBrands || {};
+    const brandOf = (c) => c.id.indexOf('tata') === 0 ? 'Tata' : c.id.indexOf('jetour') === 0 ? 'Jetour' : c.id.indexOf('omoda') === 0 ? 'Omoda' : c.id.indexOf('jaecoo') === 0 ? 'Jaecoo' : 'Chery';
+    const mkGroups = (names, keyOf) => names.map((b) => {
+      const cars = visibleCars.filter((c) => keyOf(c) === b);
+      const isOpen = !!openB[tab + ':' + b];
+      return {
+        brand: b, cars: cars, showHeader: true, open: isOpen,
+        countLabel: cars.length + (cars.length === 1 ? ' car' : ' cars'),
+        arrow: isOpen ? '\u25B2' : '\u25BC',
+        headStyle: 'display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer; min-height: 56px; padding: 14px 20px; border-radius: 8px; color: #FFFFFF; background: #16161A; border: 2px solid ' + (isOpen ? '#D91E26' : '#2A2A31'),
+        toggle: () => this.setState({ openBrands: Object.assign({}, openB, { [tab + ':' + b]: !isOpen }) }),
+      };
+    });
+    const groups = tab === 'nissan'
+      ? mkGroups(['Audi', 'Chery', 'Fiat', 'GWM', 'Haval', 'Isuzu', 'Jetour', 'Kia', 'Mahindra', 'Nissan', 'Renault', 'Volkswagen'], (c) => c.make)
+      : tab === 'new'
+      ? mkGroups(['Chery', 'Omoda', 'Jaecoo', 'Jetour', 'Tata'], brandOf)
+      : mkGroups(['Audi', 'BMW', 'Chery', 'Ford', 'Hyundai', 'Jaecoo', 'Jetour', 'Mazda', 'Mercedes-Benz', 'Nissan', 'Renault', 'Toyota'], (c) => c.make || (c.id.indexOf('jetour') === 0 ? 'Jetour' : 'Ford'));
+    const on = 'font-family: Montserrat, Inter, sans-serif; font-weight: 600; font-size: 16px; padding: 12px 24px; border-radius: 6px; cursor: pointer; border: 2px solid #D91E26; background: #D91E26; color: #FFFFFF; min-height: 44px';
+    const off = 'font-family: Montserrat, Inter, sans-serif; font-weight: 600; font-size: 16px; padding: 12px 24px; border-radius: 6px; cursor: pointer; border: 2px solid #D91E26; background: transparent; color: #FFFFFF; min-height: 44px';
+    const st = this.state || {};
+    const anyCar = 'Another car / not sure yet';
+    const carOptions = [].concat(cheryCars, omodaCars, jaecooCars, jetourNewCars, tataCars, [jetour, ranger, everest, everest24], usedMore, nissanCars).map((c) => ({ value: c.name, label: c.name })).concat([{ value: anyCar, label: anyCar }]);
+    const timeOptions = ['Morning', 'Midday', 'Afternoon'].map((t) => ({ value: t, label: t }));
+    const tName = st.tName || '';
+    const tPhone = st.tPhone || '';
+    const tCar = st.tCar || anyCar;
+    const tDate = st.tDate || '';
+    const tTime = st.tTime || 'Morning';
+    const allCarsList = [].concat(cheryCars, omodaCars, jaecooCars, jetourNewCars, tataCars, [jetour, ranger, everest, everest24], usedMore, nissanCars);
+    const tcObj = allCarsList.find((c) => c.name === tCar);
+    const M = ['Hi Lerato, I would like to book a test drive from your website.', ''];
+    M.push('Car: ' + tCar);
+    if (tcObj) {
+      M.push('Type: ' + (tcObj.tag || (tcObj.dept === 'used' ? 'CARMAX pre-owned' : 'New')));
+      M.push('Price: ' + tcObj.price + (tcObj.wasPrice ? ' (was ' + tcObj.wasPrice + ')' : ''));
+      if (tcObj.specs && tcObj.specs.length) {
+        M.push('Key specs:');
+        tcObj.specs.slice(0, 5).forEach((sp) => M.push('- ' + sp.label + ': ' + sp.value));
+      }
+    }
+    M.push('');
+    M.push('Preferred date: ' + (tDate || 'flexible'));
+    M.push('Preferred time: ' + tTime);
+    M.push('Name: ' + (tName || '(not given)'));
+    M.push('Phone: ' + (tPhone || '(not given)'));
+    M.push('');
+    M.push('Please confirm:');
+    M.push('1. That the car is available for a test drive on that day.');
+    M.push('2. What I must bring (ID and driving licence).');
+    M.push('3. The exact time and where to meet you at Star Motor Group Vanderbijlpark.');
+    const msg = M.join('\n');
+    const lbSt = st.lb || null;
+    const lbCar = lbSt ? visibleCars.find((c) => c.id === lbSt.id) : null;
+    const lbN = lbCar ? lbCar.photos.length : 0;
+    const lbI = lbCar ? Math.min(Math.max(lbSt.i, 0), lbN - 1) : 0;
+    this._lbInfo = { n: lbN, open: !!(lbCar && lbN > 0) };
+    this._lbGo = (d) => lbGo(d);
+    this._lbClose = () => this.setState({ lb: null });
+    if (!this._kb && typeof window !== 'undefined') {
+      this._kb = true;
+      window.addEventListener('keydown', (ev) => {
+        const inf = this._lbInfo;
+        if (!inf || !inf.open) return;
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); this._lbGo(1); }
+        else if (ev.key === 'ArrowLeft') { ev.preventDefault(); this._lbGo(-1); }
+        else if (ev.key === 'Escape') { this._lbClose(); }
+      });
+    }
+    const lbZ = (st.lbZ && lbCar) ? st.lbZ : 1;
+    const lbGo = (d) => this.setState({ lb: { id: lbSt.id, i: (lbI + d + lbN) % lbN }, lbZ: 1 });
+    const setZ = (z) => this.setState({ lbZ: Math.min(4, Math.max(1, z)) });
+    const num = (v, d) => { const n = parseFloat(String(v).replace(/[^0-9.]/g, '')); return isNaN(n) ? d : n; };
+    const zar = (x) => 'R ' + String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const fCar = st.fCar || '';
+    const fcObj = allCarsList.find((c) => c.name === fCar);
+    const fPriceVal = (st.fPrice !== undefined) ? st.fPrice : (fcObj ? String(num(fcObj.price, 0)) : '500000');
+    const fDep = (st.fDep !== undefined) ? st.fDep : '10';
+    const fTerm = st.fTerm || '72';
+    const fRate = (st.fRate !== undefined) ? st.fRate : '10.75';
+    const fBal = (st.fBal !== undefined) ? st.fBal : '35';
+    const fP = Math.max(0, num(fPriceVal, 0));
+    const fDp = Math.min(90, Math.max(0, num(fDep, 0)));
+    const fBp = Math.min(60, Math.max(0, num(fBal, 0)));
+    const fN = parseInt(fTerm, 10) || 72;
+    const fR = Math.max(0, num(fRate, 0)) / 1200;
+    const fDepAmtN = fP * fDp / 100;
+    const fBalAmtN = fP * fBp / 100;
+    const fLoanN = fP - fDepAmtN;
+    let fPay = 0;
+    if (fP > 0) {
+      fPay = fR === 0 ? (fLoanN - fBalAmtN) / fN : (fLoanN - fBalAmtN / Math.pow(1 + fR, fN)) * fR / (1 - Math.pow(1 + fR, -fN));
+    }
+    const fMsg = 'Hi Lerato, I would like help with finance for ' + (fcObj ? fcObj.name : 'a car') + '.\n\n'
+      + 'Price: ' + zar(fP) + '\n'
+      + 'Deposit: ' + fDp + '% (' + zar(fDepAmtN) + ')\n'
+      + 'Term: ' + fN + ' months\n'
+      + 'Interest rate: ' + num(fRate, 0) + '% a year\n'
+      + 'Balloon: ' + fBp + '% (' + zar(fBalAmtN) + ')\n'
+      + 'Estimated payment: ' + zar(fPay) + ' a month\n\n'
+      + 'Can you check what finance I could qualify for?\nMy name: ';
+    const finCarOptions = [{ value: '', label: 'Type my own price' }].concat(allCarsList.map((c) => ({ value: c.name, label: c.name + ' (' + c.price + ')' })));
+    const termOptions = ['36', '48', '60', '72', '84'].map((t) => ({ value: t, label: t + ' months' }));
+    const pageIds = ['home', 'services', 'how', 'brands', 'cars', 'test-drive', 'trade-in', 'finance', 'reviews', 'contact'];
+    const pageLabels = ['Home', 'Services', 'How it works', 'Brands', 'Cars', 'Test drive', 'Trade-in', 'Finance', 'Reviews', 'Contact'];
+    const page = pageIds.indexOf(st0.page) >= 0 ? st0.page : 'home';
+    const goPage = (p) => (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      this.setState({ page: p });
+      try { window.scrollTo(0, 0); } catch (x) {}
+      try { if (location.hash !== '#' + p) location.hash = p; } catch (x) {}
+    };
+    if (!this._hr && typeof window !== 'undefined') {
+      this._hr = true;
+      const readHash = () => {
+        let h = '';
+        try { h = (location.hash || '').replace(/^#/, ''); } catch (x) {}
+        if (h === 'checklist') h = 'how';
+        const target = h === '' ? 'home' : (pageIds.indexOf(h) >= 0 ? h : null);
+        const cur = (this.state && this.state.page) || 'home';
+        if (target && target !== cur) { this.setState({ page: target }); try { window.scrollTo(0, 0); } catch (x) {} }
+      };
+      window.addEventListener('hashchange', readHash);
+      setTimeout(readHash, 0);
+    }
+    const navStyleOn = 'text-decoration: none; padding: 8px 2px; font-weight: 600; font-size: 15px; color: #FFFFFF; border-bottom: 3px solid #D91E26';
+    const navStyleOff = 'text-decoration: none; padding: 8px 2px; font-weight: 600; font-size: 15px; color: #B7B9C2; border-bottom: 3px solid transparent';
+    const navItems = pageIds.map((id, k) => ({ href: '#' + id, label: pageLabels[k], style: id === page ? navStyleOn : navStyleOff, go: goPage(id) }));
+    const tileData = [
+      ['cars', 'Cars for sale', 'New cars, CARMAX pre-owned and Star Nissan pre-owned, with photos and specs.'],
+      ['test-drive', 'Book a test drive', 'Pick a car, a day and a time, and Lerato confirms on WhatsApp.'],
+      ['finance', 'Finance calculator', 'Work out a monthly payment with your own deposit, term and rate.'],
+      ['trade-in', 'Trade-in', 'Find out what to bring when you want to trade in your current car.'],
+      ['how', 'How it works', 'From first chat to keys in your hand, plus the pre-purchase checklist.'],
+      ['reviews', 'Customer reviews', 'Real reviews from buyers who dealt with Lerato.'],
+    ];
+    const homeTiles = tileData.map((t) => ({ href: '#' + t[0], label: t[1], text: t[2], go: goPage(t[0]) }));
+    return {
+      navItems: navItems,
+      homeTiles: homeTiles,
+      goHome: goPage('home'),
+      goHow: goPage('how'),
+      isHome: page === 'home', isServices: page === 'services', isHow: page === 'how', isBrands: page === 'brands', isCars: page === 'cars',
+      isTest: page === 'test-drive', isTrade: page === 'trade-in', isFinance: page === 'finance', isReviews: page === 'reviews', isContact: page === 'contact',
+      fCar: fCar,
+      fPrice: fPriceVal,
+      fDep: fDep,
+      fTerm: fTerm,
+      fRate: fRate,
+      fBal: fBal,
+      finCarOptions: finCarOptions,
+      termOptions: termOptions,
+      fMonthly: fP > 0 ? zar(fPay) + ' a month' : 'Enter a price',
+      fDepAmt: zar(fDepAmtN),
+      fBalAmt: zar(fBalAmtN),
+      fLoanAmt: zar(fLoanN),
+      fWa: 'https://wa.me/27846272685?text=' + encodeURIComponent(fMsg),
+      setFCar: (e) => { const v = e.target.value; const c = allCarsList.find((x) => x.name === v); this.setState({ fCar: v, fPrice: c ? String(num(c.price, 0)) : (st.fPrice !== undefined ? st.fPrice : '500000') }); },
+      setFPrice: (e) => this.setState({ fPrice: e.target.value, fCar: '' }),
+      setFDep: (e) => this.setState({ fDep: e.target.value }),
+      setFTerm: (e) => this.setState({ fTerm: e.target.value }),
+      setFRate: (e) => this.setState({ fRate: e.target.value }),
+      setFBal: (e) => this.setState({ fBal: e.target.value }),
+      lbOpen: !!(lbCar && lbN > 0),
+      lbSrc: lbCar && lbN > 0 ? lbCar.photos[lbI] : '',
+      lbTitle: lbCar ? lbCar.name : '',
+      lbCount: (lbI + 1) + ' / ' + lbN,
+      lbMulti: lbN > 1,
+      lbClose: () => this.setState({ lb: null, lbZ: 1 }),
+      lbImgStyle: lbZ > 1
+        ? 'display: block; margin: auto; flex: none; width: ' + (lbZ * 100) + '%; max-width: none; height: auto; cursor: zoom-out'
+        : 'display: block; margin: auto; max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in',
+      lbZoomLabel: Math.round(lbZ * 100) + '%',
+      lbToggleZoom: (e) => { if (e && e.stopPropagation) e.stopPropagation(); setZ(lbZ > 1 ? 1 : 2); },
+      lbZoomIn: (e) => { if (e && e.stopPropagation) e.stopPropagation(); setZ(lbZ + 1); },
+      lbZoomOut: (e) => { if (e && e.stopPropagation) e.stopPropagation(); setZ(lbZ - 1); },
+      lbPrev: (e) => { if (e && e.stopPropagation) e.stopPropagation(); lbGo(-1); },
+      lbNext: (e) => { if (e && e.stopPropagation) e.stopPropagation(); lbGo(1); },
+      lbTs: (e) => { this._tx = e && e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null; },
+      lbTe: (e) => {
+        const x = e && e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+        if (this._tx != null && x != null && lbN > 1 && lbZ === 1 && Math.abs(x - this._tx) > 50) { lbGo(x < this._tx ? 1 : -1); }
+        this._tx = null;
+      },
+      lbStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
+      tName: tName,
+      tPhone: tPhone,
+      tCar: tCar,
+      tDate: tDate,
+      tTime: tTime,
+      carOptions: carOptions,
+      timeOptions: timeOptions,
+      setName: (e) => this.setState({ tName: e.target.value }),
+      setPhone: (e) => this.setState({ tPhone: e.target.value }),
+      setCar: (e) => this.setState({ tCar: e.target.value }),
+      setDate: (e) => this.setState({ tDate: e.target.value }),
+      setTime: (e) => this.setState({ tTime: e.target.value }),
+      waHref: 'https://wa.me/27846272685?text=' + encodeURIComponent(msg),
+      reviewCount: revList.length,
+      reviewsShown: reviewsAll ? revList : revList.slice(0, 4),
+      reviewsHasMore: revList.length > 4,
+      reviewsMoreLabel: reviewsAll ? 'Show fewer reviews' : 'Show all reviews',
+      toggleReviews: () => this.setState({ reviewsAll: !reviewsAll }),
+      mailOpen: !!st.mailOpen,
+      mailBody: msg,
+      copyLabel: st.copied ? 'Copied. Now paste it into your email' : 'Copy message',
+      toggleMail: () => this.setState({ mailOpen: !st.mailOpen, copied: false }),
+      copyMail: () => {
+        const done = () => this.setState({ copied: true });
+        try { navigator.clipboard.writeText(msg).then(done, () => { const t = document.querySelector('textarea[readonly]'); if (t) { t.focus(); t.select(); } }); }
+        catch (e) { const t = document.querySelector('textarea[readonly]'); if (t) { t.focus(); t.select(); } }
+      },
+      mailHref: 'https://mail.google.com/mail/?view=cm&fs=1&to=leraton%40starmotor.co.za&su=' + encodeURIComponent('Test drive request' + (tcObj ? ': ' + tcObj.name : '')) + '&body=' + encodeURIComponent(msg),
+      waGeneral: 'https://wa.me/27846272685?text=' + encodeURIComponent('Hi Lerato, I found you on your website and would like to chat about buying a car.'),
+      waTrade: 'https://wa.me/27846272685?text=' + encodeURIComponent('Hi Lerato, I would like a trade-in value for my current car.'),
+      visibleCars: visibleCars,
+      groups: groups,
+      showNew: () => this.setState({ tab: 'new' }),
+      showUsed: () => this.setState({ tab: 'used' }),
+      showNissan: () => this.setState({ tab: 'nissan' }),
+      nissanTabStyle: tab === 'nissan' ? on : off,
+      isNissanTab: tab === 'nissan',
+      nissanStock: 'https://used.starmotorgroup.co.za/UsedDynamicView?field1=STAR%20NISSAN',
+      nissanWa: 'https://wa.me/27846272685?text=' + encodeURIComponent('Hi Lerato, I found you on your website and would like to see the Star Nissan pre-owned stock. Please send me what is available.\n\nMy name: '),
+      newTabStyle: tab === 'new' ? on : off,
+      usedTabStyle: tab === 'used' ? on : off,
+      deptNote: tab === 'nissan'
+        ? 'Star Nissan pre-owned cars at Star Motor Group Vanderbijlpark. Prices and mileage come from the Star Motor Group used stock list on 29 November 2026. Photos are coming soon. Ask Lerato about stock not listed here.'
+        : tab === 'new'
+        ? 'The new Chery range at Star Motor Group Vanderbijlpark. Prices are the "from" prices listed by Chery South Africa on 28 November 2026 and can change, so confirm the current price with Lerato. Tiggo V and Grootman are coming soon. Omoda prices are from omoda.co.za. Jaecoo, Jetour and Tata prices come from motoring reports.'
+        : 'CARMAX pre-owned vehicles at Star Motor Group Vanderbijlpark. Prices and mileage come from CARMAX stock listed on AutoTrader on 29 November 2026. Photos are coming soon. Ask Lerato about stock not listed here.',
+    };
+  }
+}
+
+
+(function () {
+  var tpl = document.getElementById('tpl');
+  var app = document.getElementById('app');
+  var comp = new Component();
+  var EXPR = /\{\{\s*([^}]*?)\s*\}\}/g;
+  function lookup(path, scope) {
+    var parts = path.split('.');
+    var v = scope[parts[0]];
+    for (var i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+    return v;
+  }
+  function whole(str) { var m = /^\s*\{\{\s*([^}]*?)\s*\}\}\s*$/.exec(str); return m ? m[1] : null; }
+  function fixUrl(v) { return typeof v === 'string' && v.indexOf('/_blob/') === 0 ? 'images/' + v.slice(7) + '.jpg' : v; }
+  function subst(str, scope) {
+    return str.replace(EXPR, function (_, p) { var v = lookup(p, scope); return v == null || v === false ? '' : String(v); });
+  }
+  function build(node, scope, out) {
+    if (node.nodeType === 3) {
+      out.push(document.createTextNode(node.nodeValue.indexOf('{{') >= 0 ? subst(node.nodeValue, scope) : node.nodeValue));
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      var list = lookup(whole(node.getAttribute('list')), scope) || [];
+      var as = node.getAttribute('as') || 'item';
+      for (var i = 0; i < list.length; i++) {
+        var sub = Object.create(scope); sub[as] = list[i]; sub.index = i;
+        kids(node, sub, out);
+      }
+      return;
+    }
+    if (tag === 'sc-if') {
+      if (lookup(whole(node.getAttribute('value')), scope)) kids(node, scope, out);
+      return;
+    }
+    var el = document.createElement(tag), after = [];
+    for (var a = 0; a < node.attributes.length; a++) {
+      var n = node.attributes[a].name, val = node.attributes[a].value;
+      if (n.indexOf('hint-') === 0) continue;
+      if (/^on[a-z]/i.test(n)) {
+        var fn = lookup(whole(val), scope);
+        if (typeof fn === 'function') el.addEventListener(n.slice(2).toLowerCase(), fn);
+        continue;
+      }
+      if (val.indexOf('{{') >= 0) {
+        var w = whole(val), v;
+        if (w !== null) { v = lookup(w, scope); if (v === false || v == null) continue; }
+        else v = subst(val, scope);
+        v = fixUrl(v);
+        if (n === 'value') { after.push(v); continue; }
+        el.setAttribute(n, v);
+      } else el.setAttribute(n, val);
+    }
+    var kidsOut = []; kids(node, scope, kidsOut);
+    kidsOut.forEach(function (k) { el.appendChild(k); });
+    if (after.length) el.value = after[0];
+    out.push(el);
+  }
+  function kids(node, scope, out) { for (var c = node.firstChild; c; c = c.nextSibling) build(c, scope, out); }
+
+  comp._render = function () {
+    var ae = document.activeElement, id = ae && ae.id, ss = null, se = null;
+    try { ss = ae.selectionStart; se = ae.selectionEnd; } catch (e) {}
+    var vals = comp.renderVals();
+    var scope = Object.create(vals), out = [];
+    kids(tpl.content, scope, out);
+    app.replaceChildren.apply(app, out);
+    if (id) {
+      var el = document.getElementById(id);
+      if (el) { el.focus(); try { if (ss != null) el.setSelectionRange(ss, se); } catch (e) {} }
+    }
+  };
+  comp._render();
+})();
+
+</script>
+</body>
+</html>
